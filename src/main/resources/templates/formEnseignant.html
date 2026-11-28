@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Ajouter un enseignant</title>
+</head>
+<body>
+	<h1>Ajouter un enseignant</h1>
+	<form th:action="@{/enseignants/sauver}" th:object="${ens}" method="post">
+		<p>
+			<label>Nom :</label>
+			<input type="text" th:field="*{nom}" />
+			<span th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}">Nom invalide</span>
+		</p>
+		<p>
+			<label>Prénom :</label>
+			<input type="text" th:field="*{prenom}" />
+			<span th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}">Prénom invalide</span>
+		</p>
+		<p>
+			<label>Email :</label>
+			<input type="text" th:field="*{email}" />
+			<span th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email invalide</span>
+		</p>
+		<p>
+			<label>Mot de passe :</label>
+			<input type="password" th:field="*{motDePasse}" />
+			<span th:if="${#fields.hasErrors('motDePasse')}" th:errors="*{motDePasse}">Mot de passe invalide</span>
+		</p>
+		<p>
+			<label>Nombre maximum de PFE :</label>
+			<input type="number" th:field="*{maxPfe}" />
+			<span th:if="${#fields.hasErrors('maxPfe')}" th:errors="*{maxPfe}">Valeur invalide</span>
+		</p>
+		<button type="submit">Enregistrer</button>
+		<a th:href="@{/enseignants}">Annuler</a>
+	</form>
+</body>
+</html>

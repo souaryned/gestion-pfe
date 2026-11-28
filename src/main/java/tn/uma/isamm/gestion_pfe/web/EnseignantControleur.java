@@ -1,0 +1,46 @@
+package tn.uma.isamm.gestion_pfe.web;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+
+import jakarta.validation.Valid;
+import tn.uma.isamm.gestion_pfe.dto.EnseignantForm;
+import tn.uma.isamm.gestion_pfe.service.GestionEnseignants;
+
+@Controller
+public class EnseignantControleur {
+	private final GestionEnseignants ge;
+
+	public EnseignantControleur(GestionEnseignants ge) {
+		super();
+		this.ge = ge;
+	}
+
+	@GetMapping("/enseignants")
+	public String liste(Model model) {
+		model.addAttribute("liste", ge.getAllEnseignants());
+		return "listEnseignants";
+	}
+
+	@GetMapping("/enseignants/ajouter")
+	public String ajouter(Model model) {
+		model.addAttribute("ens", new EnseignantForm());
+		return "formEnseignant";
+	}
+
+	@PostMapping("/enseignants/sauver")
+	public String sauver(@Valid @ModelAttribute("ens") EnseignantForm ens, BindingResult result) {
+		if (result.hasErrors()) {
+			return "formEnseignant";
+		}
+		if (!ge.ajouterEnseignant(ens)) {
+			result.rejectValue("email", "email.existe", "Cet email existe déjà");
+			return "formEnseignant";
+		}
+		return "redirect:/enseignants";
+	}
+}

@@ -70,4 +70,21 @@ public class GestionPfeImpl implements GestionPfe {
 			etudiantDAO.save(binome);
 		}
 	}
+
+    	@Override
+	@Transactional
+	public void confirmerBinome(String matricule) {
+		Etudiant e = etudiantDAO.findByMatricule(matricule);
+		if (e == null) {
+			throw new IllegalArgumentException("Aucun étudiant avec ce matricule");
+		}
+		if (e.getPfe() == null) {
+			throw new IllegalArgumentException("Aucun PFE à confirmer pour cet étudiant");
+		}
+		if (e.isConfirmePfe()) {
+			throw new IllegalArgumentException("Vous avez déjà confirmé ce PFE");
+		}
+		e.setConfirmePfe(true);
+		etudiantDAO.save(e);
+	}
 }

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Confirmation du binôme</title>
+</head>
+<body>
+	<h1>Confirmation du binôme</h1>
+	<p th:if="${erreur}" th:text="${erreur}"></p>
+	<form th:action="@{/pfe/confirmer/enregistrer}" method="post">
+		<p>
+			<label>Votre matricule :</label>
+			<input type="text" name="matricule" />
+		</p>
+		<button type="submit">Confirmer ma participation au PFE</button>
+	</form>
+</body>
+</html>

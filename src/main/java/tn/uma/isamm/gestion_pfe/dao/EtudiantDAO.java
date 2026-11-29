@@ -7,4 +7,6 @@ import tn.uma.isamm.gestion_pfe.entities.Etudiant;
 public interface EtudiantDAO extends JpaRepository<Etudiant, Long> {
 
 	boolean existsByMatricule(String matricule);
+
+	Etudiant findByMatricule(String matricule);
 }

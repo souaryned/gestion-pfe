@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Dépôt d'un sujet de PFE</title>
+</head>
+<body>
+	<h1>Dépôt d'un sujet de PFE</h1>
+	<p th:if="${erreur}" th:text="${erreur}"></p>
+	<form th:action="@{/pfe/deposer/enregistrer}" th:object="${pfe}" method="post">
+		<p>
+			<label>Votre matricule :</label>
+			<input type="text" th:field="*{matriculeDeposant}" />
+			<span th:if="${#fields.hasErrors('matriculeDeposant')}" th:errors="*{matriculeDeposant}">Matricule invalide</span>
+		</p>
+		<p>
+			<label>Matricule du binôme (licence uniquement) :</label>
+			<input type="text" th:field="*{matriculeBinome}" />
+		</p>
+		<p>
+			<label>Titre :</label>
+			<input type="text" th:field="*{titre}" />
+			<span th:if="${#fields.hasErrors('titre')}" th:errors="*{titre}">Titre invalide</span>
+		</p>
+		<p>
+			<label>Description :</label>
+			<textarea th:field="*{description}" rows="5" cols="40"></textarea>
+			<span th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Description invalide</span>
+		</p>
+		<p>
+			<label>Technologies :</label>
+			<input type="text" th:field="*{technologies}" />
+			<span th:if="${#fields.hasErrors('technologies')}" th:errors="*{technologies}">Technologies invalides</span>
+		</p>
+		<p>
+			<label>Entreprise d'accueil :</label>
+			<input type="text" th:field="*{entrepriseAccueil}" />
+			<span th:if="${#fields.hasErrors('entrepriseAccueil')}" th:errors="*{entrepriseAccueil}">Entreprise invalide</span>
+		</p>
+		<p>
+			<label>Encadrant professionnel (facultatif) :</label>
+			<input type="text" th:field="*{encadrantProfessionnel}" />
+		</p>
+		<button type="submit">Déposer</button>
+	</form>
+</body>
+</html>

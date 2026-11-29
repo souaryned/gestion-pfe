@@ -24,6 +24,8 @@ public class Etudiant extends Utilisateur {
 
 	@ManyToOne
 	private Pfe pfe;
+	
+	private boolean confirmePfe;
 
 	public Etudiant(String nom, String prenom, String email, String motDePasse, String matricule, String filiere,
 			Niveau niveau) {

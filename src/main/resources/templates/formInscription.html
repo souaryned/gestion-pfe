@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Inscription étudiant</title>
+</head>
+<body>
+	<h1>Inscription étudiant</h1>
+	<form th:action="@{/inscription/sauver}" th:object="${etd}" method="post">
+		<p>
+			<label>Nom :</label>
+			<input type="text" th:field="*{nom}" />
+			<span th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}">Nom invalide</span>
+		</p>
+		<p>
+			<label>Prénom :</label>
+			<input type="text" th:field="*{prenom}" />
+			<span th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}">Prénom invalide</span>
+		</p>
+		<p>
+			<label>Email :</label>
+			<input type="text" th:field="*{email}" />
+			<span th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email invalide</span>
+		</p>
+		<p>
+			<label>Mot de passe :</label>
+			<input type="password" th:field="*{motDePasse}" />
+			<span th:if="${#fields.hasErrors('motDePasse')}" th:errors="*{motDePasse}">Mot de passe invalide</span>
+		</p>
+		<p>
+			<label>Matricule :</label>
+			<input type="text" th:field="*{matricule}" />
+			<span th:if="${#fields.hasErrors('matricule')}" th:errors="*{matricule}">Matricule invalide</span>
+		</p>
+		<p>
+			<label>Filière :</label>
+			<input type="text" th:field="*{filiere}" />
+			<span th:if="${#fields.hasErrors('filiere')}" th:errors="*{filiere}">Filière invalide</span>
+		</p>
+		<p>
+			<label>Niveau :</label>
+			<select th:field="*{niveau}">
+				<option value="">-- Choisir --</option>
+				<option th:each="n : ${niveaux}" th:value="${n}" th:text="${n}"></option>
+			</select>
+			<span th:if="${#fields.hasErrors('niveau')}" th:errors="*{niveau}">Niveau invalide</span>
+		</p>
+		<button type="submit">S'inscrire</button>
+	</form>
+</body>
+</html>

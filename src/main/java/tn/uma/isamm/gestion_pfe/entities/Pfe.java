@@ -2,6 +2,7 @@ package tn.uma.isamm.gestion_pfe.entities;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.time.LocalDate;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -33,6 +34,9 @@ public class Pfe {
 	private String encadrantProfessionnel;
 	@Enumerated(EnumType.STRING)
 	private StatutPfe statut;
+
+	private LocalDate dateLimiteDesistement;
+
 
 	@ManyToOne
 	private Enseignant encadrant;

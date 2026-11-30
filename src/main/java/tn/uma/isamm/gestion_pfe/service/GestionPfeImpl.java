@@ -2,7 +2,12 @@ package tn.uma.isamm.gestion_pfe.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import java.util.ArrayList;
+import java.util.List;
+import java.time.LocalDate;
+import tn.uma.isamm.gestion_pfe.dao.EnseignantDAO;
+import tn.uma.isamm.gestion_pfe.entities.Enseignant;
+import tn.uma.isamm.gestion_pfe.dto.PfeListItem;
 import tn.uma.isamm.gestion_pfe.dao.EtudiantDAO;
 import tn.uma.isamm.gestion_pfe.dao.PfeDAO;
 import tn.uma.isamm.gestion_pfe.dto.PfeForm;
@@ -15,11 +20,13 @@ import tn.uma.isamm.gestion_pfe.entities.StatutPfe;
 public class GestionPfeImpl implements GestionPfe {
 	private final PfeDAO pfeDAO;
 	private final EtudiantDAO etudiantDAO;
+	private final EnseignantDAO enseignantDAO;
 
-	public GestionPfeImpl(PfeDAO pfeDAO, EtudiantDAO etudiantDAO) {
+	public GestionPfeImpl(PfeDAO pfeDAO, EtudiantDAO etudiantDAO, EnseignantDAO enseignantDAO) {
 		super();
 		this.pfeDAO = pfeDAO;
 		this.etudiantDAO = etudiantDAO;
+		this.enseignantDAO = enseignantDAO;
 	}
 
 	@Override
@@ -87,4 +94,109 @@ public class GestionPfeImpl implements GestionPfe {
 		e.setConfirmePfe(true);
 		etudiantDAO.save(e);
 	}
+
+		@Override
+	@Transactional
+	public List<PfeListItem> getPfesParStatut(StatutPfe statut) {
+		List<Pfe> pfes = pfeDAO.findByStatut(statut);
+		List<PfeListItem> liste = new ArrayList<>();
+		for (Pfe p : pfes) {
+			liste.add(convertir(p));
+		}
+		return liste;
+	}
+
+	@Override
+	@Transactional
+	public void validerSujet(long idPfe) {
+		Pfe pfe = pfeDAO.findById(idPfe).orElseThrow(() -> new IllegalArgumentException("PFE introuvable"));
+		switch (pfe.getStatut()) {
+		case DEPOSE:
+			break;
+		case VALIDE:
+			throw new IllegalStateException("Ce sujet est déjà validé");
+		default:
+			throw new IllegalStateException("Transition impossible depuis le statut " + pfe.getStatut());
+		}
+		for (Etudiant e : pfe.getEtudiants()) {
+			if (!e.isConfirmePfe()) {
+				throw new IllegalStateException("Le binôme n'a pas encore confirmé sa participation");
+			}
+		}
+		pfe.setStatut(StatutPfe.VALIDE);
+		pfeDAO.save(pfe);
+	}
+
+	private PfeListItem convertir(Pfe p) {
+		String etudiants = "";
+		for (Etudiant e : p.getEtudiants()) {
+			etudiants = etudiants + e.getNom() + " " + e.getPrenom() + " ; ";
+		}
+		return new PfeListItem(p.getIdPfe(), p.getTitre(), p.getTechnologies(), p.getEntrepriseAccueil(), etudiants,
+				p.getStatut());
+	}
+		@Override
+	@Transactional
+	public void choisirSujet(long idPfe, long idEnseignant) {
+		Pfe pfe = pfeDAO.findById(idPfe).orElseThrow(() -> new IllegalArgumentException("PFE introuvable"));
+		Enseignant ens = enseignantDAO.findById(idEnseignant)
+				.orElseThrow(() -> new IllegalArgumentException("Enseignant introuvable"));
+		switch (pfe.getStatut()) {
+		case VALIDE:
+			break;
+		case DEPOSE:
+			throw new IllegalStateException("Ce sujet n'est pas encore validé");
+		default:
+			throw new IllegalStateException("Ce sujet a déjà un encadrant");
+		}
+		if (pfe.getEncadrant() != null) {
+			throw new IllegalStateException("Ce sujet a déjà un encadrant");
+		}
+		if (ens.getPfes().size() >= ens.getMaxPfe()) {
+			throw new IllegalStateException("Quota maximum atteint (" + ens.getMaxPfe() + " PFE)");
+		}
+		pfe.setEncadrant(ens);
+		pfe.setStatut(StatutPfe.ENCADRE);
+		pfe.setDateLimiteDesistement(LocalDate.now().plusDays(7));
+		ens.getPfes().add(pfe);
+		pfeDAO.save(pfe);
+	}
+
+	@Override
+	@Transactional
+	public void seDesister(long idPfe, long idEnseignant) {
+		Pfe pfe = pfeDAO.findById(idPfe).orElseThrow(() -> new IllegalArgumentException("PFE introuvable"));
+		switch (pfe.getStatut()) {
+		case ENCADRE:
+			break;
+		default:
+			throw new IllegalStateException("Désistement impossible depuis le statut " + pfe.getStatut());
+		}
+		Enseignant ens = pfe.getEncadrant();
+		if (ens == null || ens.getIdUtilisateur() != idEnseignant) {
+			throw new IllegalStateException("Vous n'encadrez pas ce sujet");
+		}
+		if (LocalDate.now().isAfter(pfe.getDateLimiteDesistement())) {
+			throw new IllegalStateException("La date limite de désistement est dépassée");
+		}
+		ens.getPfes().remove(pfe);
+		pfe.setEncadrant(null);
+		pfe.setStatut(StatutPfe.VALIDE);
+		pfe.setDateLimiteDesistement(null);
+		pfeDAO.save(pfe);
+	}
+
+	@Override
+	@Transactional
+	public List<PfeListItem> getPfesEncadres(long idEnseignant) {
+		Enseignant ens = enseignantDAO.findById(idEnseignant)
+				.orElseThrow(() -> new IllegalArgumentException("Enseignant introuvable"));
+		List<PfeListItem> liste = new ArrayList<>();
+		for (Pfe p : ens.getPfes()) {
+			liste.add(convertir(p));
+		}
+		return liste;
+	}
+
+	
 }

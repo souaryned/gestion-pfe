@@ -7,10 +7,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import jakarta.validation.Valid;
 import tn.uma.isamm.gestion_pfe.dto.PfeForm;
 import tn.uma.isamm.gestion_pfe.service.GestionPfe;
+import tn.uma.isamm.gestion_pfe.entities.StatutPfe;
+
 
 @Controller
 public class PfeControleur {
@@ -65,5 +68,21 @@ public class PfeControleur {
 	@GetMapping("/pfe/confirmer/succes")
 	public String succesConfirmation() {
 		return "binomeConfirme";
+	}
+
+		@GetMapping("/pfe/a-valider")
+	public String aValider(Model model) {
+		model.addAttribute("liste", gp.getPfesParStatut(StatutPfe.DEPOSE));
+		return "listPfeAValider";
+	}
+
+	@PostMapping("/pfe/valider")
+	public String valider(@RequestParam("id") long id, RedirectAttributes ra) {
+		try {
+			gp.validerSujet(id);
+		} catch (IllegalArgumentException | IllegalStateException e) {
+			ra.addFlashAttribute("erreur", e.getMessage());
+		}
+		return "redirect:/pfe/a-valider";
 	}
 }

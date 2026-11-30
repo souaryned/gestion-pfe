@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Mes PFE encadrés</title>
+</head>
+<body>
+	<h1>Mes PFE encadrés</h1>
+	<p th:if="${erreur}" th:text="${erreur}"></p>
+	<form th:action="@{/encadrement/mes-pfe}" method="get">
+		<label>Enseignant :</label>
+		<select name="idEnseignant">
+			<option th:each="e : ${enseignants}" th:value="${e.idUtilisateur}"
+				th:text="${e.nom + ' ' + e.prenom}"
+				th:selected="${idEnseignant != null and e.idUtilisateur == idEnseignant}"></option>
+		</select>
+		<button type="submit">Afficher</button>
+	</form>
+	<div th:if="${idEnseignant != null}">
+		<table border="1">
+			<tr>
+				<th>#</th>
+				<th>Titre</th>
+				<th>Entreprise</th>
+				<th>Étudiants</th>
+				<th>Statut</th>
+				<th>Action</th>
+			</tr>
+			<tr th:each="p, stat : ${liste}">
+				<td th:text="${stat.count}"></td>
+				<td th:text="${p.titre}"></td>
+				<td th:text="${p.entrepriseAccueil}"></td>
+				<td th:text="${p.etudiants}"></td>
+				<td th:text="${p.statut}"></td>
+				<td>
+					<form th:action="@{/encadrement/desister}" method="post">
+						<input type="hidden" name="id" th:value="${p.idPfe}" />
+						<input type="hidden" name="idEnseignant" th:value="${idEnseignant}" />
+						<button type="submit">Se désister</button>
+					</form>
+				</td>
+			</tr>
+		</table>
+		<p th:if="${liste.isEmpty()}">Aucun PFE encadré</p>
+	</div>
+</body>
+</html>

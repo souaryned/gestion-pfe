@@ -7,7 +7,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import tn.uma.isamm.gestion_pfe.dto.ResultatForm;
 import tn.uma.isamm.gestion_pfe.dao.EnseignantDAO;
 import tn.uma.isamm.gestion_pfe.dao.PfeDAO;
 import tn.uma.isamm.gestion_pfe.dao.SoutenanceDAO;
@@ -37,13 +37,7 @@ public class GestionSoutenancesImpl implements GestionSoutenances {
 		List<Soutenance> soutenances = soutenanceDAO.findAll();
 		List<SoutenanceListItem> liste = new ArrayList<>();
 		for (Soutenance s : soutenances) {
-			String membre = "";
-			if (s.getMembre() != null) {
-				membre = s.getMembre().getNom() + " " + s.getMembre().getPrenom();
-			}
-			liste.add(new SoutenanceListItem(s.getIdSoutenance(), s.getPfe().getTitre(), s.getDateSoutenance(),
-					s.getHeure(), s.getSalle(), nomComplet(s.getEncadrant()), nomComplet(s.getRapporteur()),
-					nomComplet(s.getPresident()), membre));
+			liste.add(convertir(s));
 		}
 		return liste;
 	}
@@ -112,4 +106,55 @@ public class GestionSoutenancesImpl implements GestionSoutenances {
 	private String nomComplet(Enseignant e) {
 		return e.getNom() + " " + e.getPrenom();
 	}
+	@Override
+	@Transactional
+	public List<SoutenanceListItem> getSoutenancesParStatutPfe(StatutPfe statut) {
+		List<Soutenance> soutenances = soutenanceDAO.findByPfeStatut(statut);
+		List<SoutenanceListItem> liste = new ArrayList<>();
+		for (Soutenance s : soutenances) {
+			liste.add(convertir(s));
+		}
+		return liste;
+	}
+
+	@Override
+	@Transactional
+	public SoutenanceListItem getSoutenance(long idSoutenance) {
+		Soutenance s = soutenanceDAO.findById(idSoutenance)
+				.orElseThrow(() -> new IllegalArgumentException("Soutenance introuvable"));
+		return convertir(s);
+	}
+
+	@Override
+	@Transactional
+	public void saisirResultat(ResultatForm form) {
+		Soutenance s = soutenanceDAO.findById(form.getIdSoutenance())
+				.orElseThrow(() -> new IllegalArgumentException("Soutenance introuvable"));
+		Pfe pfe = s.getPfe();
+		switch (pfe.getStatut()) {
+		case SOUTENANCE_PLANIFIEE:
+			break;
+		case SOUTENU:
+			throw new IllegalStateException("Le résultat de ce PFE est déjà enregistré");
+		default:
+			throw new IllegalStateException("Transition impossible depuis le statut " + pfe.getStatut());
+		}
+		s.setNote(form.getNote());
+		s.setMention(form.getMention());
+		s.setRemarques(form.getRemarques());
+		soutenanceDAO.save(s);
+		pfe.setStatut(StatutPfe.SOUTENU);
+		pfeDAO.save(pfe);
+	}
+
+	private SoutenanceListItem convertir(Soutenance s) {
+		String membre = "";
+		if (s.getMembre() != null) {
+			membre = nomComplet(s.getMembre());
+		}
+		return new SoutenanceListItem(s.getIdSoutenance(), s.getPfe().getTitre(), s.getDateSoutenance(),
+				s.getHeure(), s.getSalle(), nomComplet(s.getEncadrant()), nomComplet(s.getRapporteur()),
+				nomComplet(s.getPresident()), membre);
+	}
+	
 }

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Résultats à saisir</title>
+</head>
+<body>
+	<h1>Soutenances en attente de résultat</h1>
+	<table border="1">
+		<tr>
+			<th>#</th>
+			<th>PFE</th>
+			<th>Date</th>
+			<th>Heure</th>
+			<th>Salle</th>
+			<th>Action</th>
+		</tr>
+		<tr th:each="s, stat : ${liste}">
+			<td th:text="${stat.count}"></td>
+			<td th:text="${s.titrePfe}"></td>
+			<td th:text="${s.dateSoutenance}"></td>
+			<td th:text="${s.heure}"></td>
+			<td th:text="${s.salle}"></td>
+			<td><a th:href="@{/resultats/noter(id=${s.idSoutenance})}">Saisir le résultat</a></td>
+		</tr>
+	</table>
+	<p th:if="${liste.isEmpty()}">Aucune soutenance en attente de résultat</p>
+</body>
+</html>

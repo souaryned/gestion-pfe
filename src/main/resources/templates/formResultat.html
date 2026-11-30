@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Saisie du résultat</title>
+</head>
+<body>
+	<h1>Saisie du résultat</h1>
+	<p>PFE : <span th:text="${soutenance.titrePfe}"></span></p>
+	<p th:if="${erreur}" th:text="${erreur}"></p>
+	<form th:action="@{/resultats/enregistrer}" th:object="${res}" method="post">
+		<input type="hidden" th:field="*{idSoutenance}" />
+		<p>
+			<label>Note (sur 20) :</label>
+			<input type="text" th:field="*{note}" />
+			<span th:if="${#fields.hasErrors('note')}" th:errors="*{note}">Note invalide</span>
+		</p>
+		<p>
+			<label>Mention :</label>
+			<input type="text" th:field="*{mention}" />
+			<span th:if="${#fields.hasErrors('mention')}" th:errors="*{mention}">Mention invalide</span>
+		</p>
+		<p>
+			<label>Remarques du jury :</label>
+			<textarea th:field="*{remarques}" rows="4" cols="40"></textarea>
+		</p>
+		<button type="submit">Enregistrer le résultat</button>
+		<a th:href="@{/resultats/saisir}">Annuler</a>
+	</form>
+</body>
+</html>

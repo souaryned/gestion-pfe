@@ -3,6 +3,7 @@ package tn.uma.isamm.gestion_pfe.entities;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -25,6 +26,10 @@ public class Soutenance {
 	private LocalDate dateSoutenance;
 	private LocalTime heure;
 	private String salle;
+	private Double note;
+	private String mention;
+	@Column(length = 1000)
+	private String remarques;
 
 	@OneToOne
 	private Pfe pfe;

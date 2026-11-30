@@ -36,6 +36,7 @@ public class Pfe {
 	private StatutPfe statut;
 
 	private LocalDate dateLimiteDesistement;
+	private String anneeUniversitaire;
 
 
 	@ManyToOne

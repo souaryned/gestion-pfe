@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import jakarta.validation.Valid;
+import tn.uma.isamm.gestion_pfe.dto.PfeRechercheForm;
 import tn.uma.isamm.gestion_pfe.dto.PfeForm;
 import tn.uma.isamm.gestion_pfe.service.GestionPfe;
 import tn.uma.isamm.gestion_pfe.entities.StatutPfe;
@@ -83,5 +84,12 @@ public class PfeControleur {
 			ra.addFlashAttribute("erreur", e.getMessage());
 		}
 		return "redirect:/pfe/a-valider";
+	}
+	
+	@GetMapping("/pfe/recherche")
+	public String rechercher(@ModelAttribute("rech") PfeRechercheForm rech, Model model) {
+		model.addAttribute("page", gp.rechercher(rech));
+		model.addAttribute("statuts", StatutPfe.values());
+		return "listPfeRecherche";
 	}
 }

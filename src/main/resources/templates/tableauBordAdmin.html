@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Tableau de bord administrateur</title>
+</head>
+<body>
+	<h1>Tableau de bord administrateur</h1>
+
+	<h2>État des affectations</h2>
+	<table border="1">
+		<tr>
+			<th>Déposés</th>
+			<th>Validés</th>
+			<th>Encadrés</th>
+			<th>Sans encadrant</th>
+		</tr>
+		<tr>
+			<td th:text="${tb.deposes}"></td>
+			<td th:text="${tb.valides}"></td>
+			<td th:text="${tb.encadres}"></td>
+			<td th:text="${tb.sansEncadrant}"></td>
+		</tr>
+	</table>
+
+	<h2>Soutenances</h2>
+	<table border="1">
+		<tr>
+			<th>Planifiées</th>
+			<th>Non planifiées (PFE encadrés)</th>
+			<th>Soutenus</th>
+		</tr>
+		<tr>
+			<td th:text="${tb.soutenancesPlanifiees}"></td>
+			<td th:text="${tb.encadres}"></td>
+			<td th:text="${tb.soutenus}"></td>
+		</tr>
+	</table>
+
+	<h2>Charge des enseignants</h2>
+	<table border="1">
+		<tr>
+			<th>#</th>
+			<th>Enseignant</th>
+			<th>PFE encadrés</th>
+			<th>Quota</th>
+			<th>Places restantes</th>
+		</tr>
+		<tr th:each="c, stat : ${tb.charges}">
+			<td th:text="${stat.count}"></td>
+			<td th:text="${c.nom + ' ' + c.prenom}"></td>
+			<td th:text="${c.nbPfe}"></td>
+			<td th:text="${c.maxPfe}"></td>
+			<td th:text="${c.maxPfe - c.nbPfe}"></td>
+		</tr>
+	</table>
+	<p th:if="${tb.charges.isEmpty()}">Aucun enseignant</p>
+
+	<h2>Synthèse des résultats</h2>
+	<table border="1">
+		<tr>
+			<th>#</th>
+			<th>PFE</th>
+			<th>Étudiants</th>
+			<th>Note</th>
+			<th>Mention</th>
+		</tr>
+		<tr th:each="r, stat : ${tb.resultats}">
+			<td th:text="${stat.count}"></td>
+			<td th:text="${r.titrePfe}"></td>
+			<td th:text="${r.etudiants}"></td>
+			<td th:text="${r.note}"></td>
+			<td th:text="${r.mention}"></td>
+		</tr>
+	</table>
+	<p th:if="${tb.resultats.isEmpty()}">Aucun résultat enregistré</p>
+</body>
+</html>

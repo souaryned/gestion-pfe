@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Recherche des PFE</title>
+</head>
+<body>
+	<h1>Recherche des PFE</h1>
+	<form th:action="@{/pfe/recherche}" th:object="${rech}" method="get">
+		<p>
+			<label>Statut :</label>
+			<select th:field="*{statut}">
+				<option value="">-- Tous --</option>
+				<option th:each="s : ${statuts}" th:value="${s}" th:text="${s}"></option>
+			</select>
+			<label>Filière :</label>
+			<input type="text" th:field="*{filiere}" />
+			<label>Entreprise :</label>
+			<input type="text" th:field="*{entreprise}" />
+		</p>
+		<p>
+			<label>Encadrant :</label>
+			<input type="text" th:field="*{encadrant}" />
+			<label>Année universitaire :</label>
+			<input type="text" th:field="*{annee}" />
+		</p>
+		<p>
+			<label>Trier par :</label>
+			<select th:field="*{tri}">
+				<option value="titre">Titre</option>
+				<option value="entreprise">Entreprise</option>
+				<option value="statut">Statut</option>
+				<option value="annee">Année universitaire</option>
+			</select>
+			<select th:field="*{ordre}">
+				<option value="asc">Croissant</option>
+				<option value="desc">Décroissant</option>
+			</select>
+			<label>Par page :</label>
+			<select th:field="*{taille}">
+				<option value="2">2</option>
+				<option value="5">5</option>
+				<option value="10">10</option>
+			</select>
+			<button type="submit">Rechercher</button>
+		</p>
+	</form>
+
+	<table border="1">
+		<tr>
+			<th>#</th>
+			<th>Titre</th>
+			<th>Technologies</th>
+			<th>Entreprise</th>
+			<th>Étudiants</th>
+			<th>Encadrant</th>
+			<th>Année</th>
+			<th>Statut</th>
+		</tr>
+		<tr th:each="p, stat : ${page.content}">
+			<td th:text="${stat.count}"></td>
+			<td th:text="${p.titre}"></td>
+			<td th:text="${p.technologies}"></td>
+			<td th:text="${p.entrepriseAccueil}"></td>
+			<td th:text="${p.etudiants}"></td>
+			<td th:text="${p.encadrant}"></td>
+			<td th:text="${p.anneeUniversitaire}"></td>
+			<td th:text="${p.statut}"></td>
+		</tr>
+	</table>
+	<p th:if="${page.content.isEmpty()}">Aucun PFE trouvé</p>
+
+	<p th:if="${page.totalPages > 0}">
+		<a th:if="${page.hasPrevious()}"
+			th:href="@{/pfe/recherche(page=${page.number - 1}, taille=${rech.taille}, statut=${rech.statut}, filiere=${rech.filiere}, entreprise=${rech.entreprise}, encadrant=${rech.encadrant}, annee=${rech.annee}, tri=${rech.tri}, ordre=${rech.ordre})}">Précédent</a>
+		<span th:text="'Page ' + ${page.number + 1} + ' / ' + ${page.totalPages}"></span>
+		<a th:if="${page.hasNext()}"
+			th:href="@{/pfe/recherche(page=${page.number + 1}, taille=${rech.taille}, statut=${rech.statut}, filiere=${rech.filiere}, entreprise=${rech.entreprise}, encadrant=${rech.encadrant}, annee=${rech.annee}, tri=${rech.tri}, ordre=${rech.ordre})}">Suivant</a>
+	</p>
+</body>
+</html>

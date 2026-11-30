@@ -2,6 +2,12 @@ package tn.uma.isamm.gestion_pfe.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import tn.uma.isamm.gestion_pfe.dto.PfeRechercheForm;
 import java.util.ArrayList;
 import java.util.List;
 import java.time.LocalDate;
@@ -67,6 +73,7 @@ public class GestionPfeImpl implements GestionPfe {
 		Pfe pfe = new Pfe(form.getTitre(), form.getDescription(), form.getTechnologies(),
 				form.getEntrepriseAccueil(), form.getEncadrantProfessionnel());
 		pfe.setStatut(StatutPfe.DEPOSE);
+		pfe.setAnneeUniversitaire(calculerAnneeUniversitaire());
 		pfeDAO.save(pfe);
 		deposant.setPfe(pfe);
 		deposant.setConfirmePfe(true);
@@ -127,15 +134,59 @@ public class GestionPfeImpl implements GestionPfe {
 		pfeDAO.save(pfe);
 	}
 
-	private PfeListItem convertir(Pfe p) {
+		private PfeListItem convertir(Pfe p) {
 		String etudiants = "";
 		for (Etudiant e : p.getEtudiants()) {
 			etudiants = etudiants + e.getNom() + " " + e.getPrenom() + " ; ";
 		}
+		String encadrant = "";
+		if (p.getEncadrant() != null) {
+			encadrant = p.getEncadrant().getNom() + " " + p.getEncadrant().getPrenom();
+		}
 		return new PfeListItem(p.getIdPfe(), p.getTitre(), p.getTechnologies(), p.getEntrepriseAccueil(), etudiants,
-				p.getStatut());
+				encadrant, p.getAnneeUniversitaire(), p.getStatut());
 	}
-		@Override
+
+	private String calculerAnneeUniversitaire() {
+		LocalDate aujourdhui = LocalDate.now();
+		int annee = aujourdhui.getYear();
+		if (aujourdhui.getMonthValue() >= 9) {
+			return annee + "/" + (annee + 1);
+		}
+		return (annee - 1) + "/" + annee;
+	}
+
+	@Override
+	@Transactional
+	public Page<PfeListItem> rechercher(PfeRechercheForm form) {
+		String propriete;
+		switch (form.getTri()) {
+		case "entreprise":
+			propriete = "entrepriseAccueil";
+			break;
+		case "statut":
+			propriete = "statut";
+			break;
+		case "annee":
+			propriete = "anneeUniversitaire";
+			break;
+		default:
+			propriete = "titre";
+		}
+		Sort sort = Sort.by(propriete);
+		if ("desc".equals(form.getOrdre())) {
+			sort = sort.descending();
+		}
+		Pageable pageable = PageRequest.of(form.getPage(), form.getTaille(), sort);
+		Page<Pfe> resultat = pfeDAO.rechercher(form.getStatut(), form.getFiliere(), form.getEntreprise(),
+				form.getEncadrant(), form.getAnnee(), pageable);
+		List<PfeListItem> liste = new ArrayList<>();
+		for (Pfe p : resultat.getContent()) {
+			liste.add(convertir(p));
+		}
+		return new PageImpl<>(liste, pageable, resultat.getTotalElements());
+	}
+	@Override
 	@Transactional
 	public void choisirSujet(long idPfe, long idEnseignant) {
 		Pfe pfe = pfeDAO.findById(idPfe).orElseThrow(() -> new IllegalArgumentException("PFE introuvable"));

@@ -1,0 +1,62 @@
+package tn.uma.isamm.gestion_pfe.entities;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Entity
+public class Soutenance {
+	@Id
+	@GeneratedValue
+	private long idSoutenance;
+	private LocalDate dateSoutenance;
+	private LocalTime heure;
+	private String salle;
+
+	@OneToOne
+	private Pfe pfe;
+
+	@ManyToOne
+	private Enseignant encadrant;
+
+	@ManyToOne
+	private Enseignant rapporteur;
+
+	@ManyToOne
+	private Enseignant president;
+
+	@ManyToOne
+	private Enseignant membre;
+
+	public Soutenance(LocalDate dateSoutenance, LocalTime heure, String salle, Pfe pfe, Enseignant encadrant,
+			Enseignant rapporteur, Enseignant president, Enseignant membre) {
+		super();
+		this.dateSoutenance = dateSoutenance;
+		this.heure = heure;
+		this.salle = salle;
+		this.pfe = pfe;
+		this.encadrant = encadrant;
+		this.rapporteur = rapporteur;
+		this.president = president;
+		this.membre = membre;
+	}
+
+	@Override
+	public String toString() {
+		return "Soutenance [idSoutenance=" + idSoutenance + ", dateSoutenance=" + dateSoutenance + ", heure=" + heure
+				+ ", salle=" + salle + "]";
+	}
+}

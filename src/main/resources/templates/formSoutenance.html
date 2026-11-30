@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Planifier une soutenance</title>
+</head>
+<body>
+	<h1>Planifier une soutenance</h1>
+	<p th:if="${erreur}" th:text="${erreur}"></p>
+	<form th:action="@{/soutenances/enregistrer}" th:object="${sout}" method="post">
+		<p>
+			<label>PFE encadré :</label>
+			<select th:field="*{idPfe}">
+				<option value="">-- Choisir --</option>
+				<option th:each="p : ${pfes}" th:value="${p.idPfe}" th:text="${p.titre + ' (' + p.etudiants + ')'}"></option>
+			</select>
+			<span th:if="${#fields.hasErrors('idPfe')}" th:errors="*{idPfe}">PFE invalide</span>
+		</p>
+		<p>
+			<label>Date :</label>
+			<input type="date" th:field="*{dateSoutenance}" />
+			<span th:if="${#fields.hasErrors('dateSoutenance')}" th:errors="*{dateSoutenance}">Date invalide</span>
+		</p>
+		<p>
+			<label>Heure :</label>
+			<input type="time" th:field="*{heure}" />
+			<span th:if="${#fields.hasErrors('heure')}" th:errors="*{heure}">Heure invalide</span>
+		</p>
+		<p>
+			<label>Salle :</label>
+			<input type="text" th:field="*{salle}" />
+			<span th:if="${#fields.hasErrors('salle')}" th:errors="*{salle}">Salle invalide</span>
+		</p>
+		<p>
+			<label>Rapporteur :</label>
+			<select th:field="*{idRapporteur}">
+				<option value="">-- Choisir --</option>
+				<option th:each="e : ${enseignants}" th:value="${e.idUtilisateur}" th:text="${e.nom + ' ' + e.prenom}"></option>
+			</select>
+			<span th:if="${#fields.hasErrors('idRapporteur')}" th:errors="*{idRapporteur}">Rapporteur invalide</span>
+		</p>
+		<p>
+			<label>Président :</label>
+			<select th:field="*{idPresident}">
+				<option value="">-- Choisir --</option>
+				<option th:each="e : ${enseignants}" th:value="${e.idUtilisateur}" th:text="${e.nom + ' ' + e.prenom}"></option>
+			</select>
+			<span th:if="${#fields.hasErrors('idPresident')}" th:errors="*{idPresident}">Président invalide</span>
+		</p>
+		<p>
+			<label>Membre (facultatif) :</label>
+			<select th:field="*{idMembre}">
+				<option value="">-- Aucun --</option>
+				<option th:each="e : ${enseignants}" th:value="${e.idUtilisateur}" th:text="${e.nom + ' ' + e.prenom}"></option>
+			</select>
+		</p>
+		<button type="submit">Planifier</button>
+		<a th:href="@{/soutenances}">Annuler</a>
+	</form>
+</body>
+</html>

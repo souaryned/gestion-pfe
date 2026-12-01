@@ -20,8 +20,7 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 		http.authorizeHttpRequests(auth -> auth
-				.requestMatchers("/login", "/inscription", "/inscription/**", "/h2-console/**").permitAll()
-				.anyRequest().authenticated());
+				.requestMatchers("/login", "/inscription", "/inscription/**", "/h2-console/**", "/css/**").permitAll()				.anyRequest().authenticated());
 		http.formLogin(form -> form.loginPage("/login").defaultSuccessUrl("/", true).permitAll());
 		http.logout(logout -> logout.logoutSuccessUrl("/login?logout"));
 		http.csrf(csrf -> csrf.ignoringRequestMatchers("/h2-console/**"));

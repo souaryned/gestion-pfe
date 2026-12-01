@@ -1,28 +1,34 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8" />
-<title>Liste des enseignants</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Enseignants')}"></head>
 <body>
-	<h1>Liste des enseignants</h1>
-	<a th:href="@{/enseignants/ajouter}">Ajouter un enseignant</a>
-	<table border="1">
-		<tr>
-			<th>#</th>
-			<th>Nom</th>
-			<th>Prénom</th>
-			<th>Email</th>
-			<th>Nombre maximum de PFE</th>
-		</tr>
-		<tr th:each="e, stat : ${liste}">
-			<td th:text="${stat.count}"></td>
-			<td th:text="${e.nom}"></td>
-			<td th:text="${e.prenom}"></td>
-			<td th:text="${e.email}"></td>
-			<td th:text="${e.maxPfe}"></td>
-		</tr>
-	</table>
-	<p th:if="${liste.isEmpty()}">Aucun enseignant enregistré</p>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<div class="barre-titre">
+			<h1>Liste des enseignants</h1>
+			<a class="bouton" th:href="@{/enseignants/ajouter}">Ajouter un enseignant</a>
+		</div>
+		<div class="table-conteneur" th:if="${!liste.isEmpty()}">
+			<table class="tableau">
+				<tr>
+					<th>#</th>
+					<th>Nom</th>
+					<th>Prénom</th>
+					<th>Email</th>
+					<th>Nombre maximum de PFE</th>
+				</tr>
+				<tr th:each="e, stat : ${liste}">
+					<td th:text="${stat.count}"></td>
+					<td th:text="${e.nom}"></td>
+					<td th:text="${e.prenom}"></td>
+					<td th:text="${e.email}"></td>
+					<td th:text="${e.maxPfe}"></td>
+				</tr>
+			</table>
+		</div>
+		<p class="vide" th:if="${liste.isEmpty()}">Aucun enseignant enregistré</p>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

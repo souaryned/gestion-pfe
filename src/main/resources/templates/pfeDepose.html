@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8" />
-<title>Sujet déposé</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Sujet déposé')}"></head>
 <body>
-	<h1>Sujet déposé</h1>
-	<p>Votre sujet a été déposé avec le statut DEPOSE.</p>
-	<a th:href="@{/pfe/deposer}">Déposer un autre sujet</a>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<div class="carte carte-etroite">
+			<h1>Sujet déposé</h1>
+			<p class="alerte alerte-succes">Votre sujet a été déposé avec le statut DEPOSE.</p>
+			<a class="bouton bouton-plein" th:href="@{/etudiant/tableau-bord}">Voir mon tableau de bord</a>
+		</div>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

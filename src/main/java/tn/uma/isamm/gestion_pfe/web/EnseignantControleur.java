@@ -33,8 +33,8 @@ public class EnseignantControleur {
 		return "formEnseignant";
 	}
 
-	@PostMapping("/enseignants/sauver")
-	public String sauver(@Valid @ModelAttribute("ens") EnseignantForm ens, BindingResult result) {
+	@PostMapping("/enseignants/enregistrer")
+	public String enregistrer(@Valid @ModelAttribute("ens") EnseignantForm ens, BindingResult result) {
 		if (result.hasErrors()) {
 			return "formEnseignant";
 		}

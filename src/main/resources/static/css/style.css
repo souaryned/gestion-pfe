@@ -1,0 +1,405 @@
+:root {
+	--principal: #1f4e79;
+	--principal-fonce: #163a5a;
+	--principal-clair: #e8f0f8;
+	--fond: #f4f6f9;
+	--texte: #1c2733;
+	--texte-doux: #5b6b7b;
+	--bordure: #d5dce4;
+	--erreur: #b3261e;
+	--erreur-fond: #fdecea;
+	--succes: #1b6e3c;
+	--succes-fond: #e6f4ea;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: "Segoe UI", Roboto, Arial, sans-serif;
+	background: var(--fond);
+	color: var(--texte);
+	line-height: 1.5;
+}
+
+h1 {
+	font-size: 1.7rem;
+	color: var(--principal-fonce);
+	margin: 0 0 0.5rem;
+}
+
+.entete {
+	background: var(--principal);
+	color: #fff;
+}
+
+.entete-contenu {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 0.75rem 1rem;
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	flex-wrap: wrap;
+}
+
+.logo {
+	color: #fff;
+	font-weight: 700;
+	font-size: 1.2rem;
+	text-decoration: none;
+}
+
+.menu {
+	display: flex;
+	gap: 0.25rem;
+	flex-wrap: wrap;
+	flex: 1;
+}
+
+.menu a,
+.lien-entete {
+	color: #fff;
+	text-decoration: none;
+	padding: 0.4rem 0.7rem;
+	border-radius: 6px;
+	font-size: 0.95rem;
+}
+
+.menu a:hover,
+.lien-entete:hover {
+	background: rgba(255, 255, 255, 0.18);
+}
+
+.utilisateur {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	font-size: 0.9rem;
+	margin-left: auto;
+}
+
+.utilisateur form {
+	margin: 0;
+}
+
+.bouton-deconnexion {
+	background: transparent;
+	color: #fff;
+	border: 1px solid rgba(255, 255, 255, 0.6);
+	padding: 0.35rem 0.8rem;
+	border-radius: 6px;
+	cursor: pointer;
+	font-family: inherit;
+}
+
+.bouton-deconnexion:hover {
+	background: rgba(255, 255, 255, 0.18);
+}
+
+.conteneur {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 1.5rem 1rem 3rem;
+}
+
+.sous-titre {
+	color: var(--texte-doux);
+	margin-top: 0;
+	margin-bottom: 1.5rem;
+}
+
+.grille {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.carte-lien {
+	display: block;
+	background: #fff;
+	border: 1px solid var(--bordure);
+	border-top: 4px solid var(--principal);
+	border-radius: 10px;
+	padding: 1.1rem 1.2rem;
+	text-decoration: none;
+	color: var(--texte);
+}
+
+.carte-lien:hover {
+	box-shadow: 0 4px 12px rgba(31, 78, 121, 0.18);
+}
+
+.carte-lien h2 {
+	margin: 0 0 0.4rem;
+	font-size: 1.1rem;
+	color: var(--principal);
+}
+
+.carte-lien p {
+	margin: 0;
+	color: var(--texte-doux);
+	font-size: 0.92rem;
+}
+
+.carte {
+	background: #fff;
+	border: 1px solid var(--bordure);
+	border-radius: 10px;
+	padding: 1.5rem;
+}
+
+.carte-etroite {
+	max-width: 460px;
+	margin: 2rem auto;
+}
+
+.carte-moyenne {
+	max-width: 620px;
+	margin: 1rem auto;
+}
+
+.champ {
+	margin-bottom: 1rem;
+}
+
+.champ label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 0.25rem;
+	font-size: 0.93rem;
+}
+
+.champ input[type="text"],
+.champ input[type="password"],
+.champ select {
+	width: 100%;
+	padding: 0.55rem 0.7rem;
+	border: 1px solid var(--bordure);
+	border-radius: 6px;
+	font-size: 1rem;
+	font-family: inherit;
+	background: #fff;
+}
+
+.champ input:focus,
+.champ select:focus {
+	outline: 2px solid var(--principal-clair);
+	border-color: var(--principal);
+}
+
+.erreur-champ {
+	display: block;
+	color: var(--erreur);
+	font-size: 0.85rem;
+	margin-top: 0.25rem;
+}
+
+.bouton {
+	display: inline-block;
+	background: var(--principal);
+	color: #fff;
+	border: none;
+	padding: 0.6rem 1.2rem;
+	border-radius: 6px;
+	font-size: 1rem;
+	font-family: inherit;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.bouton:hover {
+	background: var(--principal-fonce);
+}
+
+.bouton-plein {
+	width: 100%;
+}
+
+.lien-secondaire {
+	display: block;
+	text-align: center;
+	margin-top: 1rem;
+	color: var(--principal);
+}
+
+.alerte {
+	padding: 0.7rem 1rem;
+	border-radius: 6px;
+	margin: 0 0 1rem;
+	border: 1px solid;
+}
+
+.alerte-erreur {
+	background: var(--erreur-fond);
+	color: var(--erreur);
+	border-color: var(--erreur);
+}
+
+.alerte-succes {
+	background: var(--succes-fond);
+	color: var(--succes);
+	border-color: var(--succes);
+}
+
+.pied {
+	text-align: center;
+	color: var(--texte-doux);
+	font-size: 0.85rem;
+	padding: 1.5rem 1rem;
+	border-top: 1px solid var(--bordure);
+}
+
+@media (max-width: 640px) {
+	.menu {
+		order: 3;
+		flex-basis: 100%;
+	}
+
+	.utilisateur {
+		margin-left: 0;
+	}
+}
+.champ input[type="number"],
+.champ input[type="date"],
+.champ input[type="time"],
+.champ textarea {
+	width: 100%;
+	padding: 0.55rem 0.7rem;
+	border: 1px solid var(--bordure);
+	border-radius: 6px;
+	font-size: 1rem;
+	font-family: inherit;
+	background: #fff;
+}
+
+.champ input[type="number"]:focus,
+.champ input[type="date"]:focus,
+.champ input[type="time"]:focus,
+.champ textarea:focus {
+	outline: 2px solid var(--principal-clair);
+	border-color: var(--principal);
+}
+
+.barre-titre {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+	margin-bottom: 1rem;
+}
+
+.barre-titre h1 {
+	margin: 0;
+}
+
+.table-conteneur {
+	overflow-x: auto;
+	background: #fff;
+	border: 1px solid var(--bordure);
+	border-radius: 10px;
+}
+
+.tableau {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.tableau th {
+	background: var(--principal-clair);
+	color: var(--principal-fonce);
+	text-align: left;
+	padding: 0.7rem 0.9rem;
+	font-size: 0.9rem;
+	white-space: nowrap;
+}
+
+.tableau td {
+	padding: 0.65rem 0.9rem;
+	border-top: 1px solid var(--bordure);
+	vertical-align: middle;
+}
+
+.tableau tr:hover td {
+	background: #fafbfd;
+}
+
+.tableau form {
+	margin: 0;
+}
+
+.vide {
+	text-align: center;
+	color: var(--texte-doux);
+	padding: 1.5rem;
+	background: #fff;
+	border: 1px solid var(--bordure);
+	border-radius: 10px;
+}
+
+.bouton-petit {
+	padding: 0.35rem 0.8rem;
+	font-size: 0.9rem;
+}
+
+.bouton-danger {
+	background: var(--erreur);
+}
+
+.bouton-danger:hover {
+	background: #8c1d17;
+}
+
+.bouton-gris {
+	background: #e3e8ee;
+	color: var(--texte);
+}
+
+.bouton-gris:hover {
+	background: #cfd7e0;
+}
+
+.actions {
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+	margin-top: 1rem;
+}
+
+.badge {
+	display: inline-block;
+	padding: 0.15rem 0.65rem;
+	border-radius: 999px;
+	font-size: 0.8rem;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.badge-depose {
+	background: #fff3cd;
+	color: #7a5b00;
+}
+
+.badge-valide {
+	background: #d6eaf8;
+	color: #1a5276;
+}
+
+.badge-encadre {
+	background: #e8daef;
+	color: #5b2c83;
+}
+
+.badge-soutenance_planifiee {
+	background: #fde2cc;
+	color: #9a4a00;
+}
+
+.badge-soutenu {
+	background: #d4efdf;
+	color: #1b6e3c;
+}

@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8" />
-<title>Inscription réussie</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Inscription réussie')}"></head>
 <body>
-	<h1>Inscription réussie</h1>
-	<p>Votre compte étudiant a été créé.</p>
-	<a th:href="@{/inscription}">Nouvelle inscription</a>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<div class="carte carte-etroite">
+			<h1>Inscription réussie</h1>
+			<p class="alerte alerte-succes">Votre compte étudiant a été créé.</p>
+			<a class="bouton bouton-plein" th:href="@{/login}">Se connecter</a>
+		</div>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

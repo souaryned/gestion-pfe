@@ -9,4 +9,6 @@ public interface EtudiantDAO extends JpaRepository<Etudiant, Long> {
 	boolean existsByMatricule(String matricule);
 
 	Etudiant findByMatricule(String matricule);
+
+	Etudiant findByEmail(String email);
 }

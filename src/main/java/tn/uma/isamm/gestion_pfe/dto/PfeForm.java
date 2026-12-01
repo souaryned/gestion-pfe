@@ -18,7 +18,5 @@ public class PfeForm {
 	@NotBlank(message = "L'entreprise d'accueil ne peut pas être vide")
 	private String entrepriseAccueil;
 	private String encadrantProfessionnel;
-	@NotBlank(message = "Votre matricule ne peut pas être vide")
-	private String matriculeDeposant;
 	private String matriculeBinome;
 }

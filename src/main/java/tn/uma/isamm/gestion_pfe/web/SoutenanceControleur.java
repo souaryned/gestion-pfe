@@ -6,7 +6,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-
+import org.springframework.security.access.prepost.PreAuthorize;
 import jakarta.validation.Valid;
 import tn.uma.isamm.gestion_pfe.dto.SoutenanceForm;
 import tn.uma.isamm.gestion_pfe.entities.StatutPfe;
@@ -15,6 +15,7 @@ import tn.uma.isamm.gestion_pfe.service.GestionPfe;
 import tn.uma.isamm.gestion_pfe.service.GestionSoutenances;
 
 @Controller
+@PreAuthorize("hasRole('ADMINISTRATEUR')")
 public class SoutenanceControleur {
 	private final GestionSoutenances gs;
 	private final GestionPfe gp;

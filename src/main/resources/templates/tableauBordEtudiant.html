@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Mon tableau de bord</title>
+</head>
+<body>
+	<h1>Mon tableau de bord</h1>
+	<p>Étudiant : <span th:text="${tb.nom + ' ' + tb.prenom}"></span></p>
+
+	<div th:if="${!tb.aUnPfe}">
+		<p>Vous n'avez pas encore de PFE.</p>
+		<a th:href="@{/pfe/deposer}">Déposer un sujet</a>
+	</div>
+
+	<div th:if="${tb.aUnPfe}">
+		<p>Sujet : <span th:text="${tb.titre}"></span></p>
+		<p>Statut : <span th:text="${tb.statut}"></span></p>
+		<p>Encadrant : <span th:text="${tb.encadrant}"></span></p>
+		<p th:if="${tb.binome != ''}">Binôme : <span th:text="${tb.binome}"></span></p>
+		<p th:if="${!tb.confirme}">
+			Vous n'avez pas encore confirmé ce PFE.
+			<a th:href="@{/pfe/confirmer}">Confirmer</a>
+		</p>
+		<div th:if="${tb.dateSoutenance != null}">
+			<p>
+				Soutenance : <span th:text="${tb.dateSoutenance}"></span>
+				à <span th:text="${tb.heure}"></span>
+				en salle <span th:text="${tb.salle}"></span>
+			</p>
+		</div>
+		<p th:if="${tb.statut.name() == 'SOUTENU'}">
+			<a th:href="@{/resultats/consulter(id=${tb.idPfe})}">Voir mon résultat</a>
+		</p>
+	</div>
+	<a th:href="@{/}">Retour à l'accueil</a>
+</body>
+</html>

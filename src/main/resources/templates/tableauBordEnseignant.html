@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Mon tableau de bord</title>
+</head>
+<body>
+	<h1>Mon tableau de bord</h1>
+	<p>Enseignant : <span th:text="${tb.nom + ' ' + tb.prenom}"></span></p>
+	<p>
+		PFE encadrés : <span th:text="${tb.nbPfe}"></span>
+		sur <span th:text="${tb.maxPfe}"></span>
+		(places restantes : <span th:text="${tb.placesRestantes}"></span>)
+	</p>
+
+	<h2>Mes PFE encadrés</h2>
+	<table border="1">
+		<tr>
+			<th>#</th>
+			<th>Titre</th>
+			<th>Entreprise</th>
+			<th>Étudiants</th>
+			<th>Statut</th>
+			<th>Résultat</th>
+		</tr>
+		<tr th:each="p, stat : ${tb.pfes}">
+			<td th:text="${stat.count}"></td>
+			<td th:text="${p.titre}"></td>
+			<td th:text="${p.entrepriseAccueil}"></td>
+			<td th:text="${p.etudiants}"></td>
+			<td th:text="${p.statut}"></td>
+			<td>
+				<a th:if="${p.statut.name() == 'SOUTENU'}" th:href="@{/resultats/consulter(id=${p.idPfe})}">Voir</a>
+			</td>
+		</tr>
+	</table>
+	<p th:if="${tb.pfes.isEmpty()}">Aucun PFE encadré</p>
+
+	<h2>Mes soutenances (jury)</h2>
+	<table border="1">
+		<tr>
+			<th>#</th>
+			<th>PFE</th>
+			<th>Date</th>
+			<th>Heure</th>
+			<th>Salle</th>
+			<th>Mon rôle</th>
+		</tr>
+		<tr th:each="j, stat : ${tb.jurys}">
+			<td th:text="${stat.count}"></td>
+			<td th:text="${j.titrePfe}"></td>
+			<td th:text="${j.dateSoutenance}"></td>
+			<td th:text="${j.heure}"></td>
+			<td th:text="${j.salle}"></td>
+			<td th:text="${j.role}"></td>
+		</tr>
+	</table>
+	<p th:if="${tb.jurys.isEmpty()}">Aucune soutenance</p>
+	<a th:href="@{/}">Retour à l'accueil</a>
+</body>
+</html>

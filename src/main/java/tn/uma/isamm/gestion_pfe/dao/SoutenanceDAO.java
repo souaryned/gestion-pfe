@@ -22,4 +22,10 @@ public interface SoutenanceDAO extends JpaRepository<Soutenance, Long> {
 			@Param("heure") LocalTime heure);
 
 	List<Soutenance> findByPfeStatut(StatutPfe statut);
+	Soutenance findByPfeIdPfe(long idPfe);
+
+	@Query("SELECT s FROM Soutenance s LEFT JOIN s.membre m"
+			+ " WHERE s.encadrant.idUtilisateur = :id OR s.rapporteur.idUtilisateur = :id"
+			+ " OR s.president.idUtilisateur = :id OR m.idUtilisateur = :id")
+	List<Soutenance> findSoutenancesDuJury(@Param("id") long id);
 }

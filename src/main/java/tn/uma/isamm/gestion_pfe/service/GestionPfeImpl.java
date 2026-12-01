@@ -37,10 +37,10 @@ public class GestionPfeImpl implements GestionPfe {
 
 	@Override
 	@Transactional
-	public void deposer(PfeForm form) {
-		Etudiant deposant = etudiantDAO.findByMatricule(form.getMatriculeDeposant());
+	public void deposer(PfeForm form, String email) {
+		Etudiant deposant = etudiantDAO.findByEmail(email);
 		if (deposant == null) {
-			throw new IllegalArgumentException("Aucun étudiant avec ce matricule");
+			throw new IllegalArgumentException("Étudiant introuvable");
 		}
 		if (deposant.getPfe() != null) {
 			throw new IllegalArgumentException("Vous appartenez déjà à un PFE");
@@ -85,15 +85,15 @@ public class GestionPfeImpl implements GestionPfe {
 		}
 	}
 
-    	@Override
+    @Override
 	@Transactional
-	public void confirmerBinome(String matricule) {
-		Etudiant e = etudiantDAO.findByMatricule(matricule);
+	public void confirmerBinome(String email) {
+		Etudiant e = etudiantDAO.findByEmail(email);
 		if (e == null) {
-			throw new IllegalArgumentException("Aucun étudiant avec ce matricule");
+			throw new IllegalArgumentException("Étudiant introuvable");
 		}
 		if (e.getPfe() == null) {
-			throw new IllegalArgumentException("Aucun PFE à confirmer pour cet étudiant");
+			throw new IllegalArgumentException("Aucun PFE à confirmer pour vous");
 		}
 		if (e.isConfirmePfe()) {
 			throw new IllegalArgumentException("Vous avez déjà confirmé ce PFE");
@@ -102,7 +102,7 @@ public class GestionPfeImpl implements GestionPfe {
 		etudiantDAO.save(e);
 	}
 
-		@Override
+	@Override
 	@Transactional
 	public List<PfeListItem> getPfesParStatut(StatutPfe statut) {
 		List<Pfe> pfes = pfeDAO.findByStatut(statut);
@@ -186,12 +186,14 @@ public class GestionPfeImpl implements GestionPfe {
 		}
 		return new PageImpl<>(liste, pageable, resultat.getTotalElements());
 	}
-	@Override
+		@Override
 	@Transactional
-	public void choisirSujet(long idPfe, long idEnseignant) {
+	public void choisirSujet(long idPfe, String email) {
 		Pfe pfe = pfeDAO.findById(idPfe).orElseThrow(() -> new IllegalArgumentException("PFE introuvable"));
-		Enseignant ens = enseignantDAO.findById(idEnseignant)
-				.orElseThrow(() -> new IllegalArgumentException("Enseignant introuvable"));
+		Enseignant ens = enseignantDAO.findByEmail(email);
+		if (ens == null) {
+			throw new IllegalArgumentException("Enseignant introuvable");
+		}
 		switch (pfe.getStatut()) {
 		case VALIDE:
 			break;
@@ -215,7 +217,7 @@ public class GestionPfeImpl implements GestionPfe {
 
 	@Override
 	@Transactional
-	public void seDesister(long idPfe, long idEnseignant) {
+	public void seDesister(long idPfe, String email) {
 		Pfe pfe = pfeDAO.findById(idPfe).orElseThrow(() -> new IllegalArgumentException("PFE introuvable"));
 		switch (pfe.getStatut()) {
 		case ENCADRE:
@@ -224,11 +226,8 @@ public class GestionPfeImpl implements GestionPfe {
 			throw new IllegalStateException("Désistement impossible depuis le statut " + pfe.getStatut());
 		}
 		Enseignant ens = pfe.getEncadrant();
-		if (ens == null || ens.getIdUtilisateur() != idEnseignant) {
+		if (ens == null || !ens.getEmail().equals(email)) {
 			throw new IllegalStateException("Vous n'encadrez pas ce sujet");
-		}
-		if (LocalDate.now().isAfter(pfe.getDateLimiteDesistement())) {
-			throw new IllegalStateException("La date limite de désistement est dépassée");
 		}
 		ens.getPfes().remove(pfe);
 		pfe.setEncadrant(null);
@@ -236,12 +235,14 @@ public class GestionPfeImpl implements GestionPfe {
 		pfe.setDateLimiteDesistement(null);
 		pfeDAO.save(pfe);
 	}
-
+	
 	@Override
 	@Transactional
-	public List<PfeListItem> getPfesEncadres(long idEnseignant) {
-		Enseignant ens = enseignantDAO.findById(idEnseignant)
-				.orElseThrow(() -> new IllegalArgumentException("Enseignant introuvable"));
+	public List<PfeListItem> getPfesEncadres(String email) {
+		Enseignant ens = enseignantDAO.findByEmail(email);
+		if (ens == null) {
+			throw new IllegalArgumentException("Enseignant introuvable");
+		}
 		List<PfeListItem> liste = new ArrayList<>();
 		for (Pfe p : ens.getPfes()) {
 			liste.add(convertir(p));

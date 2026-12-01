@@ -8,10 +8,6 @@
 	<h1>Confirmation du binôme</h1>
 	<p th:if="${erreur}" th:text="${erreur}"></p>
 	<form th:action="@{/pfe/confirmer/enregistrer}" method="post">
-		<p>
-			<label>Votre matricule :</label>
-			<input type="text" name="matricule" />
-		</p>
 		<button type="submit">Confirmer ma participation au PFE</button>
 	</form>
 </body>

@@ -7,6 +7,11 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.access.AccessDeniedException;
+import tn.uma.isamm.gestion_pfe.dao.UtilisateurDAO;
+import tn.uma.isamm.gestion_pfe.dto.ResultatDetail;
+import tn.uma.isamm.gestion_pfe.entities.Etudiant;
+import tn.uma.isamm.gestion_pfe.entities.Utilisateur;
 import tn.uma.isamm.gestion_pfe.dto.ResultatForm;
 import tn.uma.isamm.gestion_pfe.dao.EnseignantDAO;
 import tn.uma.isamm.gestion_pfe.dao.PfeDAO;
@@ -20,15 +25,19 @@ import tn.uma.isamm.gestion_pfe.entities.StatutPfe;
 
 @Service
 public class GestionSoutenancesImpl implements GestionSoutenances {
+	
 	private final SoutenanceDAO soutenanceDAO;
 	private final PfeDAO pfeDAO;
 	private final EnseignantDAO enseignantDAO;
+	private final UtilisateurDAO utilisateurDAO;
 
-	public GestionSoutenancesImpl(SoutenanceDAO soutenanceDAO, PfeDAO pfeDAO, EnseignantDAO enseignantDAO) {
+	public GestionSoutenancesImpl(SoutenanceDAO soutenanceDAO, PfeDAO pfeDAO, EnseignantDAO enseignantDAO,
+			UtilisateurDAO utilisateurDAO) {
 		super();
 		this.soutenanceDAO = soutenanceDAO;
 		this.pfeDAO = pfeDAO;
 		this.enseignantDAO = enseignantDAO;
+		this.utilisateurDAO = utilisateurDAO;
 	}
 
 	@Override
@@ -155,6 +164,65 @@ public class GestionSoutenancesImpl implements GestionSoutenances {
 		return new SoutenanceListItem(s.getIdSoutenance(), s.getPfe().getTitre(), s.getDateSoutenance(),
 				s.getHeure(), s.getSalle(), nomComplet(s.getEncadrant()), nomComplet(s.getRapporteur()),
 				nomComplet(s.getPresident()), membre);
+	}
+		@Override
+	@Transactional
+	public ResultatDetail consulterResultat(long idPfe, String email) {
+		Utilisateur u = utilisateurDAO.findByEmail(email);
+		if (u == null) {
+			throw new AccessDeniedException("Utilisateur inconnu");
+		}
+		Soutenance s = soutenanceDAO.findByPfeIdPfe(idPfe);
+		if (s == null) {
+			throw new IllegalArgumentException("Aucune soutenance pour ce PFE");
+		}
+		Pfe pfe = s.getPfe();
+		boolean autorise = false;
+		switch (u.getRole()) {
+		case ADMINISTRATEUR:
+			autorise = true;
+			break;
+		case ENSEIGNANT:
+			autorise = estDansJury(s, email);
+			break;
+		case ETUDIANT:
+			autorise = estEtudiantDuPfe(pfe, email);
+			break;
+		}
+		if (!autorise) {
+			throw new AccessDeniedException("Accès refusé aux résultats de ce PFE");
+		}
+		if (pfe.getStatut() != StatutPfe.SOUTENU) {
+			throw new IllegalStateException("Le résultat n'est pas encore publié");
+		}
+		String etudiants = "";
+		for (Etudiant e : pfe.getEtudiants()) {
+			etudiants = etudiants + e.getNom() + " " + e.getPrenom() + " ; ";
+		}
+		return new ResultatDetail(pfe.getTitre(), etudiants, s.getDateSoutenance(), s.getNote(), s.getMention(),
+				s.getRemarques());
+	}
+
+	private boolean estDansJury(Soutenance s, String email) {
+		if (s.getEncadrant().getEmail().equals(email)) {
+			return true;
+		}
+		if (s.getRapporteur().getEmail().equals(email)) {
+			return true;
+		}
+		if (s.getPresident().getEmail().equals(email)) {
+			return true;
+		}
+		return s.getMembre() != null && s.getMembre().getEmail().equals(email);
+	}
+
+	private boolean estEtudiantDuPfe(Pfe pfe, String email) {
+		for (Etudiant e : pfe.getEtudiants()) {
+			if (e.getEmail().equals(email)) {
+				return true;
+			}
+		}
+		return false;
 	}
 	
 }

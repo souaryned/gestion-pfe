@@ -6,12 +6,13 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-
+import org.springframework.security.access.prepost.PreAuthorize;
 import jakarta.validation.Valid;
 import tn.uma.isamm.gestion_pfe.dto.EnseignantForm;
 import tn.uma.isamm.gestion_pfe.service.GestionEnseignants;
 
 @Controller
+@PreAuthorize("hasRole('ADMINISTRATEUR')")
 public class EnseignantControleur {
 	private final GestionEnseignants ge;
 

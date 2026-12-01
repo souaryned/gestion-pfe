@@ -27,10 +27,6 @@
 			<td>
 				<form th:action="@{/encadrement/choisir}" method="post">
 					<input type="hidden" name="id" th:value="${p.idPfe}" />
-					<select name="idEnseignant">
-						<option th:each="e : ${enseignants}" th:value="${e.idUtilisateur}"
-							th:text="${e.nom + ' ' + e.prenom}"></option>
-					</select>
 					<button type="submit">Encadrer</button>
 				</form>
 			</td>

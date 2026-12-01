@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Résultat du PFE</title>
+</head>
+<body>
+	<h1>Résultat du PFE</h1>
+	<p th:if="${erreur}" th:text="${erreur}"></p>
+	<div th:if="${res != null}">
+		<p>PFE : <span th:text="${res.titrePfe}"></span></p>
+		<p>Étudiants : <span th:text="${res.etudiants}"></span></p>
+		<p>Date de soutenance : <span th:text="${res.dateSoutenance}"></span></p>
+		<p>Note : <span th:text="${res.note}"></span> / 20</p>
+		<p>Mention : <span th:text="${res.mention}"></span></p>
+		<p>Remarques du jury : <span th:text="${res.remarques}"></span></p>
+	</div>
+	<a th:href="@{/}">Retour à l'accueil</a>
+</body>
+</html>

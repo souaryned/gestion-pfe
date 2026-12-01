@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Accueil</title>
+</head>
+<body>
+	<h1>Plateforme de gestion des PFE</h1>
+	<ul>
+		<li><a th:href="@{/enseignants}">Enseignants</a></li>
+		<li><a th:href="@{/pfe/deposer}">Déposer un sujet</a></li>
+		<li><a th:href="@{/pfe/confirmer}">Confirmer mon binôme</a></li>
+		<li><a th:href="@{/pfe/a-valider}">Sujets à valider</a></li>
+		<li><a th:href="@{/encadrement/sujets}">Sujets disponibles</a></li>
+		<li><a th:href="@{/encadrement/mes-pfe}">Mes PFE encadrés</a></li>
+		<li><a th:href="@{/soutenances}">Soutenances</a></li>
+		<li><a th:href="@{/resultats/saisir}">Résultats à saisir</a></li>
+		<li><a th:href="@{/pfe/recherche}">Recherche des PFE</a></li>
+		<li><a th:href="@{/admin/tableau-bord}">Tableau de bord</a></li>
+	</ul>
+	<form th:action="@{/logout}" method="post">
+		<button type="submit">Se déconnecter</button>
+	</form>
+</body>
+</html>

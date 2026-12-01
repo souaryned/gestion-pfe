@@ -1,39 +1,45 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8" />
-<title>Ajouter un enseignant</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Ajouter un enseignant')}"></head>
 <body>
-	<h1>Ajouter un enseignant</h1>
-	<form th:action="@{/enseignants/sauver}" th:object="${ens}" method="post">
-		<p>
-			<label>Nom :</label>
-			<input type="text" th:field="*{nom}" />
-			<span th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}">Nom invalide</span>
-		</p>
-		<p>
-			<label>Prénom :</label>
-			<input type="text" th:field="*{prenom}" />
-			<span th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}">Prénom invalide</span>
-		</p>
-		<p>
-			<label>Email :</label>
-			<input type="text" th:field="*{email}" />
-			<span th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email invalide</span>
-		</p>
-		<p>
-			<label>Mot de passe :</label>
-			<input type="password" th:field="*{motDePasse}" />
-			<span th:if="${#fields.hasErrors('motDePasse')}" th:errors="*{motDePasse}">Mot de passe invalide</span>
-		</p>
-		<p>
-			<label>Nombre maximum de PFE :</label>
-			<input type="number" th:field="*{maxPfe}" />
-			<span th:if="${#fields.hasErrors('maxPfe')}" th:errors="*{maxPfe}">Valeur invalide</span>
-		</p>
-		<button type="submit">Enregistrer</button>
-		<a th:href="@{/enseignants}">Annuler</a>
-	</form>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<div class="carte carte-moyenne">
+			<h1>Ajouter un enseignant</h1>
+			<form th:action="@{/enseignants/enregistrer}" th:object="${ens}" method="post">
+				<div class="champ">
+					<label for="nom">Nom</label>
+					<input type="text" th:field="*{nom}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}">Nom invalide</span>
+				</div>
+				<div class="champ">
+					<label for="prenom">Prénom</label>
+					<input type="text" th:field="*{prenom}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}">Prénom invalide</span>
+				</div>
+				<div class="champ">
+					<label for="email">Email</label>
+					<input type="text" th:field="*{email}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email invalide</span>
+				</div>
+				<div class="champ">
+					<label for="motDePasse">Mot de passe</label>
+					<input type="password" th:field="*{motDePasse}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('motDePasse')}" th:errors="*{motDePasse}">Mot de passe invalide</span>
+				</div>
+				<div class="champ">
+					<label for="maxPfe">Nombre maximum de PFE</label>
+					<input type="number" th:field="*{maxPfe}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('maxPfe')}" th:errors="*{maxPfe}">Valeur invalide</span>
+				</div>
+				<div class="actions">
+					<button class="bouton" type="submit">Enregistrer</button>
+					<a class="bouton bouton-gris" th:href="@{/enseignants}">Annuler</a>
+				</div>
+			</form>
+		</div>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

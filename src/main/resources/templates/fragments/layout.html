@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="tete(titrePage)">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title th:text="${titrePage}">PFE</title>
+<link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+	<header class="entete" th:fragment="entete">
+		<div class="entete-contenu">
+			<a class="logo" th:href="@{/}">Gestion des PFE</a>
+
+			<nav class="menu" sec:authorize="hasRole('ADMINISTRATEUR')">
+				<a th:href="@{/enseignants}">Enseignants</a>
+				<a th:href="@{/pfe/a-valider}">Sujets à valider</a>
+				<a th:href="@{/soutenances}">Soutenances</a>
+				<a th:href="@{/resultats/saisir}">Résultats</a>
+				<a th:href="@{/pfe/recherche}">Recherche</a>
+				<a th:href="@{/admin/tableau-bord}">Tableau de bord</a>
+			</nav>
+			<nav class="menu" sec:authorize="hasRole('ETUDIANT')">
+				<a th:href="@{/etudiant/tableau-bord}">Mon tableau de bord</a>
+				<a th:href="@{/pfe/deposer}">Déposer un sujet</a>
+				<a th:href="@{/pfe/confirmer}">Confirmer mon binôme</a>
+			</nav>
+			<nav class="menu" sec:authorize="hasRole('ENSEIGNANT')">
+				<a th:href="@{/enseignant/tableau-bord}">Mon tableau de bord</a>
+				<a th:href="@{/encadrement/sujets}">Sujets disponibles</a>
+				<a th:href="@{/encadrement/mes-pfe}">Mes PFE</a>
+				<a th:href="@{/pfe/recherche}">Recherche</a>
+			</nav>
+
+			<div class="utilisateur" sec:authorize="isAuthenticated()">
+				<span sec:authentication="name"></span>
+				<form th:action="@{/logout}" method="post">
+					<button class="bouton-deconnexion" type="submit">Se déconnecter</button>
+				</form>
+			</div>
+			<div class="utilisateur" sec:authorize="isAnonymous()">
+				<a class="lien-entete" th:href="@{/login}">Connexion</a>
+				<a class="lien-entete" th:href="@{/inscription}">Inscription</a>
+			</div>
+		</div>
+	</header>
+
+	<footer class="pied" th:fragment="pied">
+		<p>Plateforme de gestion des PFE – ISAMM – 3INLOG</p>
+	</footer>
+</body>
+</html>

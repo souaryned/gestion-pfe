@@ -1,31 +1,76 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
 	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head>
-<meta charset="UTF-8" />
-<title>Accueil</title>
-</head>
+<head th:replace="~{fragments/layout :: tete('Accueil')}"></head>
 <body>
-	<h1>Plateforme de gestion des PFE</h1>
-	<p>
-		Connecté : <span sec:authentication="name"></span>
-	</p>
-	<ul>
-		<li sec:authorize="hasRole('ADMINISTRATEUR')"><a th:href="@{/enseignants}">Enseignants</a></li>
-		<li sec:authorize="hasRole('ADMINISTRATEUR')"><a th:href="@{/pfe/a-valider}">Sujets à valider</a></li>
-		<li sec:authorize="hasRole('ADMINISTRATEUR')"><a th:href="@{/soutenances}">Soutenances</a></li>
-		<li sec:authorize="hasRole('ADMINISTRATEUR')"><a th:href="@{/resultats/saisir}">Résultats à saisir</a></li>
-		<li sec:authorize="hasRole('ADMINISTRATEUR')"><a th:href="@{/admin/tableau-bord}">Tableau de bord</a></li>
-		<li sec:authorize="hasRole('ETUDIANT')"><a th:href="@{/pfe/deposer}">Déposer un sujet</a></li>
-		<li sec:authorize="hasRole('ETUDIANT')"><a th:href="@{/pfe/confirmer}">Confirmer mon binôme</a></li>
-		<li sec:authorize="hasRole('ENSEIGNANT')"><a th:href="@{/encadrement/sujets}">Sujets disponibles</a></li>
-		<li sec:authorize="hasRole('ENSEIGNANT')"><a th:href="@{/encadrement/mes-pfe}">Mes PFE encadrés</a></li>
-		<li sec:authorize="hasAnyRole('ADMINISTRATEUR', 'ENSEIGNANT')"><a th:href="@{/pfe/recherche}">Recherche des PFE</a></li>
-        <li sec:authorize="hasRole('ETUDIANT')"><a th:href="@{/etudiant/tableau-bord}">Mon tableau de bord</a></li>
-		<li sec:authorize="hasRole('ENSEIGNANT')"><a th:href="@{/enseignant/tableau-bord}">Mon tableau de bord</a></li>
-	</ul>
-	<form th:action="@{/logout}" method="post">
-		<button type="submit">Se déconnecter</button>
-	</form>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<h1>Bienvenue sur la plateforme de gestion des PFE</h1>
+		<p class="sous-titre">
+			Connecté en tant que <strong sec:authentication="name"></strong>
+		</p>
+
+		<div class="grille" sec:authorize="hasRole('ADMINISTRATEUR')">
+			<a class="carte-lien" th:href="@{/enseignants}">
+				<h2>Enseignants</h2>
+				<p>Créer les comptes des enseignants et définir leur quota de PFE.</p>
+			</a>
+			<a class="carte-lien" th:href="@{/pfe/a-valider}">
+				<h2>Sujets à valider</h2>
+				<p>Vérifier la conformité des sujets déposés par les étudiants.</p>
+			</a>
+			<a class="carte-lien" th:href="@{/soutenances}">
+				<h2>Soutenances</h2>
+				<p>Planifier les soutenances et constituer les jurys.</p>
+			</a>
+			<a class="carte-lien" th:href="@{/resultats/saisir}">
+				<h2>Résultats</h2>
+				<p>Saisir la note, la mention et les remarques du jury.</p>
+			</a>
+			<a class="carte-lien" th:href="@{/pfe/recherche}">
+				<h2>Recherche des PFE</h2>
+				<p>Filtrer, trier et parcourir tous les PFE.</p>
+			</a>
+			<a class="carte-lien" th:href="@{/admin/tableau-bord}">
+				<h2>Tableau de bord</h2>
+				<p>Suivre les affectations, les quotas et les résultats.</p>
+			</a>
+		</div>
+
+		<div class="grille" sec:authorize="hasRole('ETUDIANT')">
+			<a class="carte-lien" th:href="@{/etudiant/tableau-bord}">
+				<h2>Mon tableau de bord</h2>
+				<p>Consulter l'état de mon PFE, mon encadrant et ma soutenance.</p>
+			</a>
+			<a class="carte-lien" th:href="@{/pfe/deposer}">
+				<h2>Déposer un sujet</h2>
+				<p>Proposer mon sujet de PFE, seul ou en binôme.</p>
+			</a>
+			<a class="carte-lien" th:href="@{/pfe/confirmer}">
+				<h2>Confirmer mon binôme</h2>
+				<p>Confirmer ma participation au PFE déposé par mon coéquipier.</p>
+			</a>
+		</div>
+
+		<div class="grille" sec:authorize="hasRole('ENSEIGNANT')">
+			<a class="carte-lien" th:href="@{/enseignant/tableau-bord}">
+				<h2>Mon tableau de bord</h2>
+				<p>Voir mes PFE, mes jurys et mes places restantes.</p>
+			</a>
+			<a class="carte-lien" th:href="@{/encadrement/sujets}">
+				<h2>Sujets disponibles</h2>
+				<p>Choisir les sujets que je souhaite encadrer.</p>
+			</a>
+			<a class="carte-lien" th:href="@{/encadrement/mes-pfe}">
+				<h2>Mes PFE encadrés</h2>
+				<p>Consulter mes PFE et me désister si nécessaire.</p>
+			</a>
+			<a class="carte-lien" th:href="@{/pfe/recherche}">
+				<h2>Recherche des PFE</h2>
+				<p>Filtrer, trier et parcourir les PFE.</p>
+			</a>
+		</div>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

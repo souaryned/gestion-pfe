@@ -28,8 +28,8 @@ public class EtudiantControleur {
 		return "formInscription";
 	}
 
-	@PostMapping("/inscription/sauver")
-	public String sauver(@Valid @ModelAttribute("etd") EtudiantForm etd, BindingResult result, Model model) {
+	@PostMapping("/inscription/enregistrer")
+	public String enregistrer(@Valid @ModelAttribute("etd") EtudiantForm etd, BindingResult result, Model model) {
 		if (ge.emailExiste(etd.getEmail())) {
 			result.rejectValue("email", "email.existe", "Cet email existe déjà");
 		}

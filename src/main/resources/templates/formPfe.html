@@ -1,42 +1,46 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8" />
-<title>Dépôt d'un sujet de PFE</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Dépôt d\'un sujet de PFE')}"></head>
 <body>
-	<h1>Dépôt d'un sujet de PFE</h1>
-	<p th:if="${erreur}" th:text="${erreur}"></p>
-	<form th:action="@{/pfe/deposer/enregistrer}" th:object="${pfe}" method="post">
-		<p>
-			<label>Matricule du binôme (licence uniquement) :</label>
-			<input type="text" th:field="*{matriculeBinome}" />
-		</p>
-		<p>
-			<label>Titre :</label>
-			<input type="text" th:field="*{titre}" />
-			<span th:if="${#fields.hasErrors('titre')}" th:errors="*{titre}">Titre invalide</span>
-		</p>
-		<p>
-			<label>Description :</label>
-			<textarea th:field="*{description}" rows="5" cols="40"></textarea>
-			<span th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Description invalide</span>
-		</p>
-		<p>
-			<label>Technologies :</label>
-			<input type="text" th:field="*{technologies}" />
-			<span th:if="${#fields.hasErrors('technologies')}" th:errors="*{technologies}">Technologies invalides</span>
-		</p>
-		<p>
-			<label>Entreprise d'accueil :</label>
-			<input type="text" th:field="*{entrepriseAccueil}" />
-			<span th:if="${#fields.hasErrors('entrepriseAccueil')}" th:errors="*{entrepriseAccueil}">Entreprise invalide</span>
-		</p>
-		<p>
-			<label>Encadrant professionnel (facultatif) :</label>
-			<input type="text" th:field="*{encadrantProfessionnel}" />
-		</p>
-		<button type="submit">Déposer</button>
-	</form>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<div class="carte carte-moyenne">
+			<h1>Dépôt d'un sujet de PFE</h1>
+			<p class="alerte alerte-erreur" th:if="${erreur}" th:text="${erreur}"></p>
+			<form th:action="@{/pfe/deposer/enregistrer}" th:object="${pfe}" method="post">
+				<div class="champ">
+					<label for="titre">Titre</label>
+					<input type="text" th:field="*{titre}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('titre')}" th:errors="*{titre}">Titre invalide</span>
+				</div>
+				<div class="champ">
+					<label for="description">Description</label>
+					<textarea th:field="*{description}" rows="5"></textarea>
+					<span class="erreur-champ" th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Description invalide</span>
+				</div>
+				<div class="champ">
+					<label for="technologies">Technologies</label>
+					<input type="text" th:field="*{technologies}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('technologies')}" th:errors="*{technologies}">Technologies invalides</span>
+				</div>
+				<div class="champ">
+					<label for="entrepriseAccueil">Entreprise d'accueil</label>
+					<input type="text" th:field="*{entrepriseAccueil}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('entrepriseAccueil')}" th:errors="*{entrepriseAccueil}">Entreprise invalide</span>
+				</div>
+				<div class="champ">
+					<label for="encadrantProfessionnel">Encadrant professionnel (facultatif)</label>
+					<input type="text" th:field="*{encadrantProfessionnel}" />
+				</div>
+				<div class="champ">
+					<label for="matriculeBinome">Matricule du binôme (licence uniquement)</label>
+					<input type="text" th:field="*{matriculeBinome}" />
+				</div>
+				<button class="bouton bouton-plein" type="submit">Déposer</button>
+			</form>
+		</div>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

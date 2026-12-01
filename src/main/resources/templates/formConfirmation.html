@@ -1,14 +1,19 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8" />
-<title>Confirmation du binôme</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Confirmation du binôme')}"></head>
 <body>
-	<h1>Confirmation du binôme</h1>
-	<p th:if="${erreur}" th:text="${erreur}"></p>
-	<form th:action="@{/pfe/confirmer/enregistrer}" method="post">
-		<button type="submit">Confirmer ma participation au PFE</button>
-	</form>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<div class="carte carte-etroite">
+			<h1>Confirmation du binôme</h1>
+			<p class="alerte alerte-erreur" th:if="${erreur}" th:text="${erreur}"></p>
+			<p>Confirmez que vous participez au PFE déposé par votre coéquipier.</p>
+			<form th:action="@{/pfe/confirmer/enregistrer}" method="post">
+				<button class="bouton bouton-plein" type="submit">Confirmer ma participation au PFE</button>
+			</form>
+		</div>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

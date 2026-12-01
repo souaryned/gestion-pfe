@@ -1,51 +1,56 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8" />
-<title>Inscription étudiant</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Inscription étudiant')}"></head>
 <body>
-	<h1>Inscription étudiant</h1>
-	<form th:action="@{/inscription/sauver}" th:object="${etd}" method="post">
-		<p>
-			<label>Nom :</label>
-			<input type="text" th:field="*{nom}" />
-			<span th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}">Nom invalide</span>
-		</p>
-		<p>
-			<label>Prénom :</label>
-			<input type="text" th:field="*{prenom}" />
-			<span th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}">Prénom invalide</span>
-		</p>
-		<p>
-			<label>Email :</label>
-			<input type="text" th:field="*{email}" />
-			<span th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email invalide</span>
-		</p>
-		<p>
-			<label>Mot de passe :</label>
-			<input type="password" th:field="*{motDePasse}" />
-			<span th:if="${#fields.hasErrors('motDePasse')}" th:errors="*{motDePasse}">Mot de passe invalide</span>
-		</p>
-		<p>
-			<label>Matricule :</label>
-			<input type="text" th:field="*{matricule}" />
-			<span th:if="${#fields.hasErrors('matricule')}" th:errors="*{matricule}">Matricule invalide</span>
-		</p>
-		<p>
-			<label>Filière :</label>
-			<input type="text" th:field="*{filiere}" />
-			<span th:if="${#fields.hasErrors('filiere')}" th:errors="*{filiere}">Filière invalide</span>
-		</p>
-		<p>
-			<label>Niveau :</label>
-			<select th:field="*{niveau}">
-				<option value="">-- Choisir --</option>
-				<option th:each="n : ${niveaux}" th:value="${n}" th:text="${n}"></option>
-			</select>
-			<span th:if="${#fields.hasErrors('niveau')}" th:errors="*{niveau}">Niveau invalide</span>
-		</p>
-		<button type="submit">S'inscrire</button>
-	</form>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<div class="carte carte-moyenne">
+			<h1>Inscription étudiant</h1>
+			<form th:action="@{/inscription/enregistrer}" th:object="${etd}" method="post">
+				<div class="champ">
+					<label for="nom">Nom</label>
+					<input type="text" th:field="*{nom}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}">Nom invalide</span>
+				</div>
+				<div class="champ">
+					<label for="prenom">Prénom</label>
+					<input type="text" th:field="*{prenom}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}">Prénom invalide</span>
+				</div>
+				<div class="champ">
+					<label for="email">Email</label>
+					<input type="text" th:field="*{email}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email invalide</span>
+				</div>
+				<div class="champ">
+					<label for="motDePasse">Mot de passe</label>
+					<input type="password" th:field="*{motDePasse}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('motDePasse')}" th:errors="*{motDePasse}">Mot de passe invalide</span>
+				</div>
+				<div class="champ">
+					<label for="matricule">Matricule</label>
+					<input type="text" th:field="*{matricule}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('matricule')}" th:errors="*{matricule}">Matricule invalide</span>
+				</div>
+				<div class="champ">
+					<label for="filiere">Filière</label>
+					<input type="text" th:field="*{filiere}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('filiere')}" th:errors="*{filiere}">Filière invalide</span>
+				</div>
+				<div class="champ">
+					<label for="niveau">Niveau</label>
+					<select th:field="*{niveau}">
+						<option value="">-- Choisir --</option>
+						<option th:each="n : ${niveaux}" th:value="${n}" th:text="${n}"></option>
+					</select>
+					<span class="erreur-champ" th:if="${#fields.hasErrors('niveau')}" th:errors="*{niveau}">Niveau invalide</span>
+				</div>
+				<button class="bouton bouton-plein" type="submit">S'inscrire</button>
+			</form>
+			<a class="lien-secondaire" th:href="@{/login}">Déjà inscrit ? Connexion</a>
+		</div>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

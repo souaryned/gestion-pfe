@@ -1,24 +1,28 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8" />
-<title>Connexion</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Connexion')}"></head>
 <body>
-	<h1>Connexion</h1>
-	<p th:if="${param.error}">Email ou mot de passe incorrect</p>
-	<p th:if="${param.logout}">Vous êtes déconnecté</p>
-	<form th:action="@{/login}" method="post">
-		<p>
-			<label>Email :</label>
-			<input type="text" name="username" />
-		</p>
-		<p>
-			<label>Mot de passe :</label>
-			<input type="password" name="password" />
-		</p>
-		<button type="submit">Se connecter</button>
-	</form>
-	<a th:href="@{/inscription}">Inscription étudiant</a>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<div class="carte carte-etroite">
+			<h1>Connexion</h1>
+			<p class="alerte alerte-erreur" th:if="${param.error}">Email ou mot de passe incorrect</p>
+			<p class="alerte alerte-succes" th:if="${param.logout}">Vous êtes déconnecté</p>
+			<form th:action="@{/login}" method="post">
+				<div class="champ">
+					<label for="username">Email</label>
+					<input type="text" id="username" name="username" />
+				</div>
+				<div class="champ">
+					<label for="password">Mot de passe</label>
+					<input type="password" id="password" name="password" />
+				</div>
+				<button class="bouton bouton-plein" type="submit">Se connecter</button>
+			</form>
+			<a class="lien-secondaire" th:href="@{/inscription}">Pas de compte ? Inscription étudiant</a>
+		</div>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

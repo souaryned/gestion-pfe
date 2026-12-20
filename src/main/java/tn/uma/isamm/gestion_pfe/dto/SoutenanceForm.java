@@ -5,6 +5,7 @@ import java.time.LocalTime;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
+import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
@@ -18,6 +19,7 @@ public class SoutenanceForm {
 	@NotNull(message = "Le PFE est obligatoire")
 	private Long idPfe;
 	@NotNull(message = "La date est obligatoire")
+	@FutureOrPresent(message = "La date de soutenance ne peut pas être dans le passé")
 	@DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
 	private LocalDate dateSoutenance;
 	@NotNull(message = "L'heure est obligatoire")

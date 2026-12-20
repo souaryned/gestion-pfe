@@ -22,10 +22,11 @@ import tn.uma.isamm.gestion_pfe.entities.Enseignant;
 import tn.uma.isamm.gestion_pfe.entities.Pfe;
 import tn.uma.isamm.gestion_pfe.entities.Soutenance;
 import tn.uma.isamm.gestion_pfe.entities.StatutPfe;
+import tn.uma.isamm.gestion_pfe.entities.Role;
 
 @Service
 public class GestionSoutenancesImpl implements GestionSoutenances {
-	
+
 	private final SoutenanceDAO soutenanceDAO;
 	private final PfeDAO pfeDAO;
 	private final EnseignantDAO enseignantDAO;
@@ -56,12 +57,12 @@ public class GestionSoutenancesImpl implements GestionSoutenances {
 	public void planifier(SoutenanceForm form) {
 		Pfe pfe = pfeDAO.findById(form.getIdPfe()).orElseThrow(() -> new IllegalArgumentException("PFE introuvable"));
 		switch (pfe.getStatut()) {
-		case ENCADRE:
-			break;
-		case SOUTENANCE_PLANIFIEE:
-			throw new IllegalStateException("Une soutenance est déjà planifiée pour ce PFE");
-		default:
-			throw new IllegalStateException("Le PFE doit être encadré avant la planification");
+			case ENCADRE:
+				break;
+			case SOUTENANCE_PLANIFIEE:
+				throw new IllegalStateException("Une soutenance est déjà planifiée pour ce PFE");
+			default:
+				throw new IllegalStateException("Le PFE doit être encadré avant la planification");
 		}
 		if (form.getDateSoutenance().isBefore(LocalDate.now())) {
 			throw new IllegalArgumentException("La date de soutenance ne peut pas être dans le passé");
@@ -115,6 +116,7 @@ public class GestionSoutenancesImpl implements GestionSoutenances {
 	private String nomComplet(Enseignant e) {
 		return e.getNom() + " " + e.getPrenom();
 	}
+
 	@Override
 	@Transactional
 	public List<SoutenanceListItem> getSoutenancesParStatutPfe(StatutPfe statut) {
@@ -141,12 +143,12 @@ public class GestionSoutenancesImpl implements GestionSoutenances {
 				.orElseThrow(() -> new IllegalArgumentException("Soutenance introuvable"));
 		Pfe pfe = s.getPfe();
 		switch (pfe.getStatut()) {
-		case SOUTENANCE_PLANIFIEE:
-			break;
-		case SOUTENU:
-			throw new IllegalStateException("Le résultat de ce PFE est déjà enregistré");
-		default:
-			throw new IllegalStateException("Transition impossible depuis le statut " + pfe.getStatut());
+			case SOUTENANCE_PLANIFIEE:
+				break;
+			case SOUTENU:
+				throw new IllegalStateException("Le résultat de ce PFE est déjà enregistré");
+			default:
+				throw new IllegalStateException("Transition impossible depuis le statut " + pfe.getStatut());
 		}
 		s.setNote(form.getNote());
 		s.setMention(form.getMention());
@@ -175,7 +177,8 @@ public class GestionSoutenancesImpl implements GestionSoutenances {
 				s.getHeure(), s.getSalle(), nomComplet(s.getEncadrant()), nomComplet(s.getRapporteur()),
 				nomComplet(s.getPresident()), membre);
 	}
-		@Override
+
+	@Override
 	@Transactional
 	public ResultatDetail consulterResultat(long idPfe, String email) {
 		Utilisateur u = utilisateurDAO.findByEmail(email);
@@ -184,20 +187,23 @@ public class GestionSoutenancesImpl implements GestionSoutenances {
 		}
 		Soutenance s = soutenanceDAO.findByPfeIdPfe(idPfe);
 		if (s == null) {
-			throw new IllegalArgumentException("Aucune soutenance pour ce PFE");
+			if (u.getRole() == Role.ADMINISTRATEUR) {
+				throw new IllegalArgumentException("Aucune soutenance pour ce PFE");
+			}
+			throw new AccessDeniedException("Accès refusé aux résultats de ce PFE");
 		}
 		Pfe pfe = s.getPfe();
 		boolean autorise = false;
 		switch (u.getRole()) {
-		case ADMINISTRATEUR:
-			autorise = true;
-			break;
-		case ENSEIGNANT:
-			autorise = estDansJury(s, email);
-			break;
-		case ETUDIANT:
-			autorise = estEtudiantDuPfe(pfe, email);
-			break;
+			case ADMINISTRATEUR:
+				autorise = true;
+				break;
+			case ENSEIGNANT:
+				autorise = estDansJury(s, email);
+				break;
+			case ETUDIANT:
+				autorise = estEtudiantDuPfe(pfe, email);
+				break;
 		}
 		if (!autorise) {
 			throw new AccessDeniedException("Accès refusé aux résultats de ce PFE");
@@ -234,5 +240,5 @@ public class GestionSoutenancesImpl implements GestionSoutenances {
 		}
 		return false;
 	}
-	
+
 }

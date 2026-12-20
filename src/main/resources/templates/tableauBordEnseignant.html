@@ -50,6 +50,7 @@
 					<th>Heure</th>
 					<th>Salle</th>
 					<th>Mon rôle</th>
+					<th>Résultat</th>
 				</tr>
 				<tr th:each="j, stat : ${tb.jurys}">
 					<td th:text="${stat.count}"></td>
@@ -58,6 +59,9 @@
 					<td th:text="${j.heure}"></td>
 					<td th:text="${j.salle}"></td>
 					<td th:text="${j.role}"></td>
+					<td>
+						<a class="bouton bouton-petit" th:if="${j.soutenu}" th:href="@{/resultats/consulter(id=${j.idPfe})}">Voir</a>
+					</td>
 				</tr>
 			</table>
 		</div>

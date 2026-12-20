@@ -514,3 +514,14 @@ button:focus-visible {
 		background: #fff;
 	}
 }
+
+/* ===== Page des statistiques (étape 10) ===== */
+.grille-graphiques {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 1rem;
+}
+
+.grille-graphiques h2 {
+	margin-top: 0;
+}

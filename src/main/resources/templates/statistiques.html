@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Statistiques')}"></head>
+<body>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<h1>Statistiques</h1>
+		<p class="sous-titre">Graphiques réalisés avec la bibliothèque Chart.js</p>
+
+		<div class="grille-graphiques">
+			<div class="carte">
+				<h2>Répartition des mentions</h2>
+				<canvas id="graphMentions" th:unless="${mentions.isEmpty()}"></canvas>
+				<p class="vide" th:if="${mentions.isEmpty()}">Aucun résultat enregistré</p>
+			</div>
+			<div class="carte">
+				<h2>Charge d'encadrement par enseignant</h2>
+				<canvas id="graphCharge" th:unless="${charge.isEmpty()}"></canvas>
+				<p class="vide" th:if="${charge.isEmpty()}">Aucun enseignant</p>
+			</div>
+			<div class="carte">
+				<h2>PFE par entreprise</h2>
+				<canvas id="graphEntreprises" th:unless="${entreprises.isEmpty()}"></canvas>
+				<p class="vide" th:if="${entreprises.isEmpty()}">Aucun PFE déposé</p>
+			</div>
+		</div>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
+
+	<script th:src="@{/js/chart.umd.js}"></script>
+	<script th:inline="javascript">
+		// Les données viennent du contrôleur : { "libellé": nombre, ... }
+		var mentions = /*[[${mentions}]]*/ {};
+		var charge = /*[[${charge}]]*/ {};
+		var entreprises = /*[[${entreprises}]]*/ {};
+		var couleurs = ['#1f4e79', '#2e86c1', '#5dade2', '#85c1e9', '#a569bd', '#48c9b0', '#f5b041', '#ec7063'];
+
+		function dessiner(idCanvas, type, donnees, titre) {
+			var canvas = document.getElementById(idCanvas);
+			if (canvas == null) {
+				return;
+			}
+			var options = {};
+			if (type === 'bar') {
+				options = {
+					plugins : { legend : { display : false } },
+					scales : { y : { beginAtZero : true, ticks : { precision : 0 } } }
+				};
+			}
+			new Chart(canvas, {
+				type : type,
+				data : {
+					labels : Object.keys(donnees),
+					datasets : [ {
+						label : titre,
+						data : Object.values(donnees),
+						backgroundColor : couleurs
+					} ]
+				},
+				options : options
+			});
+		}
+
+		dessiner('graphMentions', 'doughnut', mentions, 'PFE');
+		dessiner('graphCharge', 'bar', charge, 'PFE encadrés');
+		dessiner('graphEntreprises', 'bar', entreprises, 'PFE');
+	</script>
+</body>
+</html>

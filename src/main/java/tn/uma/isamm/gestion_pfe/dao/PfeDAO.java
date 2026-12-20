@@ -26,4 +26,7 @@ public interface PfeDAO extends JpaRepository<Pfe, Long> {
 			@Param("entreprise") String entreprise, @Param("encadrant") String encadrant,
 			@Param("annee") String annee, Pageable pageable);
 
+
+	@Query("SELECT p.entrepriseAccueil, COUNT(p) FROM Pfe p GROUP BY p.entrepriseAccueil")
+	List<Object[]> compterParEntreprise();
 }

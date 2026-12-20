@@ -31,4 +31,6 @@ public interface SoutenanceDAO extends JpaRepository<Soutenance, Long> {
 
 	@Query("SELECT s.mention, COUNT(s) FROM Soutenance s WHERE s.mention IS NOT NULL GROUP BY s.mention")
 	List<Object[]> compterParMention();
+
+	List<Soutenance> findByDateSoutenanceOrderByHeure(LocalDate dateSoutenance);
 }

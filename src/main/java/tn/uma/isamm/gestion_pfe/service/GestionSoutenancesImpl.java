@@ -156,6 +156,16 @@ public class GestionSoutenancesImpl implements GestionSoutenances {
 		pfeDAO.save(pfe);
 	}
 
+	@Override
+	@Transactional
+	public List<SoutenanceListItem> getSoutenancesDuJour(LocalDate jour) {
+		List<SoutenanceListItem> liste = new ArrayList<>();
+		for (Soutenance s : soutenanceDAO.findByDateSoutenanceOrderByHeure(jour)) {
+			liste.add(convertir(s));
+		}
+		return liste;
+	}
+
 	private SoutenanceListItem convertir(Soutenance s) {
 		String membre = "";
 		if (s.getMembre() != null) {

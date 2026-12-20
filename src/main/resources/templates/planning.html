@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Planning des soutenances')}"></head>
+<body>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<div class="barre-titre">
+			<h1>Planning de la semaine du <span th:text="${lundi}"></span></h1>
+			<div class="actions">
+				<a class="bouton bouton-gris" th:href="@{/soutenances/planning(date=${precedente})}">« Semaine précédente</a>
+				<a class="bouton bouton-gris" th:href="@{/soutenances/planning}">Aujourd'hui</a>
+				<a class="bouton bouton-gris" th:href="@{/soutenances/planning(date=${suivante})}">Semaine suivante »</a>
+			</div>
+		</div>
+
+		<div class="planning">
+			<div class="jour" th:each="j : ${jours}">
+				<h2 th:text="${j.nomJour}"></h2>
+				<p class="date-jour" th:text="${j.jour}"></p>
+				<p class="rien" th:if="${j.soutenances.isEmpty()}">Aucune soutenance</p>
+				<div class="creneau" th:each="s : ${j.soutenances}">
+					<strong th:text="${s.heure} + ' - Salle ' + ${s.salle}"></strong>
+					<span th:text="${s.titrePfe}"></span>
+					<small th:text="'Jury : ' + ${s.encadrant} + ', ' + ${s.rapporteur} + ', ' + ${s.president}"></small>
+				</div>
+			</div>
+		</div>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
+</body>
+</html>

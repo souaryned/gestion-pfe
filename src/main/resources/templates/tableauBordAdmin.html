@@ -5,7 +5,13 @@
 <body>
 	<header th:replace="~{fragments/layout :: entete}"></header>
 	<main class="conteneur">
-	<h1>Tableau de bord administrateur</h1>
+	<div class="barre-titre">
+		<h1>Tableau de bord administrateur</h1>
+		<div class="actions">
+			<a class="bouton bouton-gris" th:href="@{/admin/export/affectations}">Exporter les affectations (CSV)</a>
+			<a class="bouton bouton-gris" th:href="@{/admin/export/resultats}">Exporter les résultats (CSV)</a>
+		</div>
+	</div>
 
 	<h2>État des affectations</h2>
 	<div class="stats">

@@ -4,10 +4,17 @@ import java.util.List;
 
 import tn.uma.isamm.gestion_pfe.dto.EnseignantForm;
 import tn.uma.isamm.gestion_pfe.dto.EnseignantListItem;
+import tn.uma.isamm.gestion_pfe.dto.EnseignantModifForm;
 
 public interface GestionEnseignants {
 
 	public List<EnseignantListItem> getAllEnseignants();
 
 	public boolean ajouterEnseignant(EnseignantForm form);
+
+	public EnseignantModifForm getEnseignantModif(long id);
+
+	public void modifierEnseignant(EnseignantModifForm form);
+
+	public void supprimerEnseignant(long id);
 }

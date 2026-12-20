@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Modifier un enseignant')}"></head>
+<body>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<div class="carte carte-moyenne">
+			<h1>Modifier un enseignant</h1>
+			<p class="alerte alerte-erreur" th:if="${erreur}" th:text="${erreur}"></p>
+			<form th:action="@{/enseignants/modifier/enregistrer}" th:object="${ens}" method="post">
+				<input type="hidden" th:field="*{idUtilisateur}" />
+				<div class="champ">
+					<label for="nom">Nom</label>
+					<input type="text" th:field="*{nom}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}">Nom invalide</span>
+				</div>
+				<div class="champ">
+					<label for="prenom">Prénom</label>
+					<input type="text" th:field="*{prenom}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}">Prénom invalide</span>
+				</div>
+				<div class="champ">
+					<label for="maxPfe">Nombre maximum de PFE</label>
+					<input type="number" th:field="*{maxPfe}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('maxPfe')}" th:errors="*{maxPfe}">Valeur invalide</span>
+				</div>
+				<div class="actions">
+					<button class="bouton" type="submit">Enregistrer</button>
+					<a class="bouton bouton-gris" th:href="@{/enseignants}">Annuler</a>
+				</div>
+			</form>
+		</div>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
+</body>
+</html>

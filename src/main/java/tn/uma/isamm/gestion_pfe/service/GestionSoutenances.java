@@ -20,4 +20,6 @@ public interface GestionSoutenances {
 	public void saisirResultat(ResultatForm form);
 
 	public ResultatDetail consulterResultat(long idPfe, String email);
+
+	public List<SoutenanceListItem> getSoutenancesDuJour(java.time.LocalDate jour);
 }

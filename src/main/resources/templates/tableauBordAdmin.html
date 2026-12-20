@@ -1,44 +1,57 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8" />
-<title>Tableau de bord administrateur</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Tableau de bord administrateur')}"></head>
 <body>
-	<h1>Tableau de bord administrateur</h1>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+	<div class="barre-titre">
+		<h1>Tableau de bord administrateur</h1>
+		<div class="actions">
+			<a class="bouton bouton-gris" th:href="@{/admin/export/affectations}">Exporter les affectations (CSV)</a>
+			<a class="bouton bouton-gris" th:href="@{/admin/export/resultats}">Exporter les résultats (CSV)</a>
+		</div>
+	</div>
 
 	<h2>État des affectations</h2>
-	<table border="1">
-		<tr>
-			<th>Déposés</th>
-			<th>Validés</th>
-			<th>Encadrés</th>
-			<th>Sans encadrant</th>
-		</tr>
-		<tr>
-			<td th:text="${tb.deposes}"></td>
-			<td th:text="${tb.valides}"></td>
-			<td th:text="${tb.encadres}"></td>
-			<td th:text="${tb.sansEncadrant}"></td>
-		</tr>
-	</table>
+	<div class="stats">
+		<div class="stat">
+			<span class="stat-nombre" th:text="${tb.deposes}"></span>
+			<span class="stat-titre">Déposés</span>
+		</div>
+		<div class="stat">
+			<span class="stat-nombre" th:text="${tb.valides}"></span>
+			<span class="stat-titre">Validés</span>
+		</div>
+		<div class="stat">
+			<span class="stat-nombre" th:text="${tb.encadres}"></span>
+			<span class="stat-titre">Encadrés</span>
+		</div>
+		<div class="stat stat-alerte">
+			<span class="stat-nombre" th:text="${tb.sansEncadrant}"></span>
+			<span class="stat-titre">Sans encadrant</span>
+		</div>
+	</div>
 
 	<h2>Soutenances</h2>
-	<table border="1">
-		<tr>
-			<th>Planifiées</th>
-			<th>Non planifiées (PFE encadrés)</th>
-			<th>Soutenus</th>
-		</tr>
-		<tr>
-			<td th:text="${tb.soutenancesPlanifiees}"></td>
-			<td th:text="${tb.encadres}"></td>
-			<td th:text="${tb.soutenus}"></td>
-		</tr>
-	</table>
+	<div class="stats">
+		<div class="stat">
+			<span class="stat-nombre" th:text="${tb.soutenancesPlanifiees}"></span>
+			<span class="stat-titre">Planifiées</span>
+		</div>
+		<div class="stat stat-alerte">
+			<span class="stat-nombre" th:text="${tb.encadres}"></span>
+			<span class="stat-titre">Non planifiées (PFE encadrés)</span>
+		</div>
+		<div class="stat stat-succes">
+			<span class="stat-nombre" th:text="${tb.soutenus}"></span>
+			<span class="stat-titre">Soutenus</span>
+		</div>
+	</div>
 
 	<h2>Charge des enseignants</h2>
-	<table border="1">
+	<div class="table-conteneur">
+	<table class="tableau">
 		<tr>
 			<th>#</th>
 			<th>Enseignant</th>
@@ -54,10 +67,12 @@
 			<td th:text="${c.maxPfe - c.nbPfe}"></td>
 		</tr>
 	</table>
+	</div>
 	<p th:if="${tb.charges.isEmpty()}">Aucun enseignant</p>
 
 	<h2>Synthèse des résultats</h2>
-	<table border="1">
+	<div class="table-conteneur">
+	<table class="tableau">
 		<tr>
 			<th>#</th>
 			<th>PFE</th>
@@ -73,6 +88,9 @@
 			<td th:text="${r.mention}"></td>
 		</tr>
 	</table>
+	</div>
 	<p th:if="${tb.resultats.isEmpty()}">Aucun résultat enregistré</p>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

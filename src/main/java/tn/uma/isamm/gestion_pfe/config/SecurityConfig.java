@@ -23,6 +23,7 @@ public class SecurityConfig {
 				.requestMatchers("/login", "/inscription", "/inscription/**", "/h2-console/**", "/css/**").permitAll()				.anyRequest().authenticated());
 		http.formLogin(form -> form.loginPage("/login").defaultSuccessUrl("/", true).permitAll());
 		http.logout(logout -> logout.logoutSuccessUrl("/login?logout"));
+		http.exceptionHandling(eh -> eh.accessDeniedPage("/403"));
 		http.csrf(csrf -> csrf.ignoringRequestMatchers("/h2-console/**"));
 		http.headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()));
 		return http.build();

@@ -1,38 +1,41 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8" />
-<title>Mon tableau de bord</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Mon tableau de bord')}"></head>
 <body>
-	<h1>Mon tableau de bord</h1>
-	<p>Étudiant : <span th:text="${tb.nom + ' ' + tb.prenom}"></span></p>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<h1>Mon tableau de bord</h1>
+		<p class="sous-titre">Étudiant : <span th:text="${tb.nom + ' ' + tb.prenom}"></span></p>
 
-	<div th:if="${!tb.aUnPfe}">
-		<p>Vous n'avez pas encore de PFE.</p>
-		<a th:href="@{/pfe/deposer}">Déposer un sujet</a>
-	</div>
-
-	<div th:if="${tb.aUnPfe}">
-		<p>Sujet : <span th:text="${tb.titre}"></span></p>
-		<p>Statut : <span th:text="${tb.statut}"></span></p>
-		<p>Encadrant : <span th:text="${tb.encadrant}"></span></p>
-		<p th:if="${tb.binome != ''}">Binôme : <span th:text="${tb.binome}"></span></p>
-		<p th:if="${!tb.confirme}">
-			Vous n'avez pas encore confirmé ce PFE.
-			<a th:href="@{/pfe/confirmer}">Confirmer</a>
-		</p>
-		<div th:if="${tb.dateSoutenance != null}">
-			<p>
-				Soutenance : <span th:text="${tb.dateSoutenance}"></span>
-				à <span th:text="${tb.heure}"></span>
-				en salle <span th:text="${tb.salle}"></span>
-			</p>
+		<div class="carte carte-moyenne" th:if="${!tb.aUnPfe}">
+			<p>Vous n'avez pas encore de PFE.</p>
+			<div class="actions">
+				<a class="bouton" th:href="@{/pfe/deposer}">Déposer un sujet</a>
+			</div>
 		</div>
-		<p th:if="${tb.statut.name() == 'SOUTENU'}">
-			<a th:href="@{/resultats/consulter(id=${tb.idPfe})}">Voir mon résultat</a>
-		</p>
-	</div>
-	<a th:href="@{/}">Retour à l'accueil</a>
+
+		<div class="carte carte-moyenne" th:if="${tb.aUnPfe}">
+			<p><strong>Sujet :</strong> <span th:text="${tb.titre}"></span></p>
+			<p><strong>Statut :</strong> <span th:class="'badge badge-' + ${#strings.toLowerCase(tb.statut)}" th:text="${tb.statut}"></span></p>
+			<p><strong>Encadrant :</strong> <span th:text="${tb.encadrant}"></span></p>
+			<p th:if="${tb.binome != ''}"><strong>Binôme :</strong> <span th:text="${tb.binome}"></span></p>
+			<p class="alerte alerte-erreur" th:if="${!tb.confirme}">
+				Vous n'avez pas encore confirmé ce PFE.
+				<a th:href="@{/pfe/confirmer}">Confirmer</a>
+			</p>
+			<div th:if="${tb.dateSoutenance != null}">
+				<p>
+					<strong>Soutenance :</strong> <span th:text="${tb.dateSoutenance}"></span>
+					à <span th:text="${tb.heure}"></span>
+					en salle <span th:text="${tb.salle}"></span>
+				</p>
+			</div>
+			<div class="actions" th:if="${tb.statut.name() == 'SOUTENU'}">
+				<a class="bouton" th:href="@{/resultats/consulter(id=${tb.idPfe})}">Voir mon résultat</a>
+			</div>
+		</div>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

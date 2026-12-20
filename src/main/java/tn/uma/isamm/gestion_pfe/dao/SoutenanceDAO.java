@@ -28,4 +28,9 @@ public interface SoutenanceDAO extends JpaRepository<Soutenance, Long> {
 			+ " WHERE s.encadrant.idUtilisateur = :id OR s.rapporteur.idUtilisateur = :id"
 			+ " OR s.president.idUtilisateur = :id OR m.idUtilisateur = :id")
 	List<Soutenance> findSoutenancesDuJury(@Param("id") long id);
+
+	@Query("SELECT s.mention, COUNT(s) FROM Soutenance s WHERE s.mention IS NOT NULL GROUP BY s.mention")
+	List<Object[]> compterParMention();
+
+	List<Soutenance> findByDateSoutenanceOrderByHeure(LocalDate dateSoutenance);
 }

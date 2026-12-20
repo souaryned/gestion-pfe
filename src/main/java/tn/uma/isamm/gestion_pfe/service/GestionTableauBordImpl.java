@@ -124,7 +124,8 @@ public class GestionTableauBordImpl implements GestionTableauBord {
 			} else if (s.getPresident().getIdUtilisateur() == ens.getIdUtilisateur()) {
 				role = "Président";
 			}
-			jurys.add(new JuryItem(s.getPfe().getTitre(), s.getDateSoutenance(), s.getHeure(), s.getSalle(), role));
+			jurys.add(new JuryItem(s.getPfe().getTitre(), s.getDateSoutenance(), s.getHeure(), s.getSalle(), role,
+					s.getPfe().getIdPfe(), s.getPfe().getStatut() == StatutPfe.SOUTENU));
 		}
 		int nb = ens.getPfes().size();
 		return new TableauBordEnseignant(ens.getNom(), ens.getPrenom(), ens.getMaxPfe(), nb, ens.getMaxPfe() - nb,

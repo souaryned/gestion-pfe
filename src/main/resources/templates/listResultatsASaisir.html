@@ -1,29 +1,33 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8" />
-<title>Résultats à saisir</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Résultats à saisir')}"></head>
 <body>
-	<h1>Soutenances en attente de résultat</h1>
-	<table border="1">
-		<tr>
-			<th>#</th>
-			<th>PFE</th>
-			<th>Date</th>
-			<th>Heure</th>
-			<th>Salle</th>
-			<th>Action</th>
-		</tr>
-		<tr th:each="s, stat : ${liste}">
-			<td th:text="${stat.count}"></td>
-			<td th:text="${s.titrePfe}"></td>
-			<td th:text="${s.dateSoutenance}"></td>
-			<td th:text="${s.heure}"></td>
-			<td th:text="${s.salle}"></td>
-			<td><a th:href="@{/resultats/noter(id=${s.idSoutenance})}">Saisir le résultat</a></td>
-		</tr>
-	</table>
-	<p th:if="${liste.isEmpty()}">Aucune soutenance en attente de résultat</p>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<h1>Soutenances en attente de résultat</h1>
+		<div class="table-conteneur" th:if="${!liste.isEmpty()}">
+			<table class="tableau">
+				<tr>
+					<th>#</th>
+					<th>PFE</th>
+					<th>Date</th>
+					<th>Heure</th>
+					<th>Salle</th>
+					<th>Action</th>
+				</tr>
+				<tr th:each="s, stat : ${liste}">
+					<td th:text="${stat.count}"></td>
+					<td th:text="${s.titrePfe}"></td>
+					<td th:text="${s.dateSoutenance}"></td>
+					<td th:text="${s.heure}"></td>
+					<td th:text="${s.salle}"></td>
+					<td><a class="bouton bouton-petit" th:href="@{/resultats/noter(id=${s.idSoutenance})}">Saisir le résultat</a></td>
+				</tr>
+			</table>
+		</div>
+		<p class="vide" th:if="${liste.isEmpty()}">Aucune soutenance en attente de résultat</p>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

@@ -16,9 +16,11 @@
 				<a th:href="@{/enseignants}">Enseignants</a>
 				<a th:href="@{/pfe/a-valider}">Sujets à valider</a>
 				<a th:href="@{/soutenances}">Soutenances</a>
+				<a th:href="@{/soutenances/planning}">Planning</a>
 				<a th:href="@{/resultats/saisir}">Résultats</a>
 				<a th:href="@{/pfe/recherche}">Recherche</a>
 				<a th:href="@{/admin/tableau-bord}">Tableau de bord</a>
+				<a th:href="@{/admin/statistiques}">Statistiques</a>
 			</nav>
 			<nav class="menu" sec:authorize="hasRole('ETUDIANT')">
 				<a th:href="@{/etudiant/tableau-bord}">Mon tableau de bord</a>
@@ -29,6 +31,7 @@
 				<a th:href="@{/enseignant/tableau-bord}">Mon tableau de bord</a>
 				<a th:href="@{/encadrement/sujets}">Sujets disponibles</a>
 				<a th:href="@{/encadrement/mes-pfe}">Mes PFE</a>
+				<a th:href="@{/soutenances/planning}">Planning</a>
 				<a th:href="@{/pfe/recherche}">Recherche</a>
 			</nav>
 

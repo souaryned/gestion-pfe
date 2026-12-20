@@ -1,12 +1,18 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8" />
-<title>Accès refusé</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Accès refusé')}"></head>
 <body>
-	<h1>Accès refusé (403)</h1>
-	<p>Vous n'avez pas le droit d'accéder à cette page.</p>
-	<a th:href="@{/}">Retour à l'accueil</a>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<div class="carte carte-moyenne">
+			<h1>Accès refusé (403)</h1>
+			<p class="alerte alerte-erreur">Vous n'avez pas le droit d'accéder à cette page.</p>
+			<div class="actions">
+				<a class="bouton" th:href="@{/}">Retour à l'accueil</a>
+			</div>
+		</div>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

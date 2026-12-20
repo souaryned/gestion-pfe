@@ -229,6 +229,9 @@ public class GestionPfeImpl implements GestionPfe {
 		if (ens == null || !ens.getEmail().equals(email)) {
 			throw new IllegalStateException("Vous n'encadrez pas ce sujet");
 		}
+		if (pfe.getDateLimiteDesistement() != null && LocalDate.now().isAfter(pfe.getDateLimiteDesistement())) {
+			throw new IllegalStateException("La date limite de désistement est dépassée");
+		}
 		ens.getPfes().remove(pfe);
 		pfe.setEncadrant(null);
 		pfe.setStatut(StatutPfe.VALIDE);

@@ -7,8 +7,12 @@
 	<main class="conteneur">
 		<div class="barre-titre">
 			<h1>Liste des enseignants</h1>
-			<a class="bouton" th:href="@{/enseignants/ajouter}">Ajouter un enseignant</a>
+			<div>
+				<a class="bouton" th:href="@{/enseignants/ajouter}">Ajouter un enseignant</a>
+				<a class="bouton" th:href="@{/administrateurs/ajouter}">Ajouter un administrateur</a>
+			</div>
 		</div>
+		<p class="alerte alerte-erreur" th:if="${erreur}" th:text="${erreur}"></p>
 		<div class="table-conteneur" th:if="${!liste.isEmpty()}">
 			<table class="tableau">
 				<tr>
@@ -17,6 +21,7 @@
 					<th>Prénom</th>
 					<th>Email</th>
 					<th>Nombre maximum de PFE</th>
+					<th>Actions</th>
 				</tr>
 				<tr th:each="e, stat : ${liste}">
 					<td th:text="${stat.count}"></td>
@@ -24,6 +29,14 @@
 					<td th:text="${e.prenom}"></td>
 					<td th:text="${e.email}"></td>
 					<td th:text="${e.maxPfe}"></td>
+					<td>
+						<a class="bouton bouton-petit bouton-gris" th:href="@{/enseignants/modifier(id=${e.idUtilisateur})}">Modifier</a>
+						<form th:action="@{/enseignants/supprimer}" method="post" style="display: inline"
+							onsubmit="return confirm('Supprimer cet enseignant ?');">
+							<input type="hidden" name="id" th:value="${e.idUtilisateur}" />
+							<button class="bouton bouton-petit bouton-danger" type="submit">Supprimer</button>
+						</form>
+					</td>
 				</tr>
 			</table>
 		</div>

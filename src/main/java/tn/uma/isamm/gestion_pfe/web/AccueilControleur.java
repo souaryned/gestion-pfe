@@ -2,6 +2,7 @@ package tn.uma.isamm.gestion_pfe.web;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 public class AccueilControleur {
@@ -14,5 +15,10 @@ public class AccueilControleur {
 	@GetMapping("/login")
 	public String login() {
 		return "login";
+	}
+
+	@RequestMapping("/403")
+	public String accesRefuse() {
+		return "error/403";
 	}
 }

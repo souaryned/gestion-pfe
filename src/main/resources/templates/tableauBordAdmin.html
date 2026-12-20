@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8" />
-<title>Tableau de bord administrateur</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Tableau de bord administrateur')}"></head>
 <body>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
 	<h1>Tableau de bord administrateur</h1>
 
 	<h2>État des affectations</h2>
-	<table border="1">
+	<div class="table-conteneur">
+	<table class="tableau">
 		<tr>
 			<th>Déposés</th>
 			<th>Validés</th>
@@ -22,9 +23,11 @@
 			<td th:text="${tb.sansEncadrant}"></td>
 		</tr>
 	</table>
+	</div>
 
 	<h2>Soutenances</h2>
-	<table border="1">
+	<div class="table-conteneur">
+	<table class="tableau">
 		<tr>
 			<th>Planifiées</th>
 			<th>Non planifiées (PFE encadrés)</th>
@@ -36,9 +39,11 @@
 			<td th:text="${tb.soutenus}"></td>
 		</tr>
 	</table>
+	</div>
 
 	<h2>Charge des enseignants</h2>
-	<table border="1">
+	<div class="table-conteneur">
+	<table class="tableau">
 		<tr>
 			<th>#</th>
 			<th>Enseignant</th>
@@ -54,10 +59,12 @@
 			<td th:text="${c.maxPfe - c.nbPfe}"></td>
 		</tr>
 	</table>
+	</div>
 	<p th:if="${tb.charges.isEmpty()}">Aucun enseignant</p>
 
 	<h2>Synthèse des résultats</h2>
-	<table border="1">
+	<div class="table-conteneur">
+	<table class="tableau">
 		<tr>
 			<th>#</th>
 			<th>PFE</th>
@@ -73,6 +80,9 @@
 			<td th:text="${r.mention}"></td>
 		</tr>
 	</table>
+	</div>
 	<p th:if="${tb.resultats.isEmpty()}">Aucun résultat enregistré</p>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

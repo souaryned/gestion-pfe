@@ -8,37 +8,39 @@
 	<h1>Tableau de bord administrateur</h1>
 
 	<h2>État des affectations</h2>
-	<div class="table-conteneur">
-	<table class="tableau">
-		<tr>
-			<th>Déposés</th>
-			<th>Validés</th>
-			<th>Encadrés</th>
-			<th>Sans encadrant</th>
-		</tr>
-		<tr>
-			<td th:text="${tb.deposes}"></td>
-			<td th:text="${tb.valides}"></td>
-			<td th:text="${tb.encadres}"></td>
-			<td th:text="${tb.sansEncadrant}"></td>
-		</tr>
-	</table>
+	<div class="stats">
+		<div class="stat">
+			<span class="stat-nombre" th:text="${tb.deposes}"></span>
+			<span class="stat-titre">Déposés</span>
+		</div>
+		<div class="stat">
+			<span class="stat-nombre" th:text="${tb.valides}"></span>
+			<span class="stat-titre">Validés</span>
+		</div>
+		<div class="stat">
+			<span class="stat-nombre" th:text="${tb.encadres}"></span>
+			<span class="stat-titre">Encadrés</span>
+		</div>
+		<div class="stat stat-alerte">
+			<span class="stat-nombre" th:text="${tb.sansEncadrant}"></span>
+			<span class="stat-titre">Sans encadrant</span>
+		</div>
 	</div>
 
 	<h2>Soutenances</h2>
-	<div class="table-conteneur">
-	<table class="tableau">
-		<tr>
-			<th>Planifiées</th>
-			<th>Non planifiées (PFE encadrés)</th>
-			<th>Soutenus</th>
-		</tr>
-		<tr>
-			<td th:text="${tb.soutenancesPlanifiees}"></td>
-			<td th:text="${tb.encadres}"></td>
-			<td th:text="${tb.soutenus}"></td>
-		</tr>
-	</table>
+	<div class="stats">
+		<div class="stat">
+			<span class="stat-nombre" th:text="${tb.soutenancesPlanifiees}"></span>
+			<span class="stat-titre">Planifiées</span>
+		</div>
+		<div class="stat stat-alerte">
+			<span class="stat-nombre" th:text="${tb.encadres}"></span>
+			<span class="stat-titre">Non planifiées (PFE encadrés)</span>
+		</div>
+		<div class="stat stat-succes">
+			<span class="stat-nombre" th:text="${tb.soutenus}"></span>
+			<span class="stat-titre">Soutenus</span>
+		</div>
 	</div>
 
 	<h2>Charge des enseignants</h2>

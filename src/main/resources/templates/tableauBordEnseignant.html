@@ -1,61 +1,68 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8" />
-<title>Mon tableau de bord</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Mon tableau de bord')}"></head>
 <body>
-	<h1>Mon tableau de bord</h1>
-	<p>Enseignant : <span th:text="${tb.nom + ' ' + tb.prenom}"></span></p>
-	<p>
-		PFE encadrés : <span th:text="${tb.nbPfe}"></span>
-		sur <span th:text="${tb.maxPfe}"></span>
-		(places restantes : <span th:text="${tb.placesRestantes}"></span>)
-	</p>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<h1>Mon tableau de bord</h1>
+		<p class="sous-titre">Enseignant : <span th:text="${tb.nom + ' ' + tb.prenom}"></span></p>
+		<div class="carte carte-moyenne">
+			<p>
+				<strong>PFE encadrés :</strong> <span th:text="${tb.nbPfe}"></span>
+				sur <span th:text="${tb.maxPfe}"></span>
+				(places restantes : <span th:text="${tb.placesRestantes}"></span>)
+			</p>
+		</div>
 
-	<h2>Mes PFE encadrés</h2>
-	<table border="1">
-		<tr>
-			<th>#</th>
-			<th>Titre</th>
-			<th>Entreprise</th>
-			<th>Étudiants</th>
-			<th>Statut</th>
-			<th>Résultat</th>
-		</tr>
-		<tr th:each="p, stat : ${tb.pfes}">
-			<td th:text="${stat.count}"></td>
-			<td th:text="${p.titre}"></td>
-			<td th:text="${p.entrepriseAccueil}"></td>
-			<td th:text="${p.etudiants}"></td>
-			<td th:text="${p.statut}"></td>
-			<td>
-				<a th:if="${p.statut.name() == 'SOUTENU'}" th:href="@{/resultats/consulter(id=${p.idPfe})}">Voir</a>
-			</td>
-		</tr>
-	</table>
-	<p th:if="${tb.pfes.isEmpty()}">Aucun PFE encadré</p>
+		<h2>Mes PFE encadrés</h2>
+		<div class="table-conteneur" th:if="${!tb.pfes.isEmpty()}">
+			<table class="tableau">
+				<tr>
+					<th>#</th>
+					<th>Titre</th>
+					<th>Entreprise</th>
+					<th>Étudiants</th>
+					<th>Statut</th>
+					<th>Résultat</th>
+				</tr>
+				<tr th:each="p, stat : ${tb.pfes}">
+					<td th:text="${stat.count}"></td>
+					<td th:text="${p.titre}"></td>
+					<td th:text="${p.entrepriseAccueil}"></td>
+					<td th:text="${p.etudiants}"></td>
+					<td><span th:class="'badge badge-' + ${#strings.toLowerCase(p.statut)}" th:text="${p.statut}"></span></td>
+					<td>
+						<a class="bouton bouton-petit" th:if="${p.statut.name() == 'SOUTENU'}" th:href="@{/resultats/consulter(id=${p.idPfe})}">Voir</a>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<p class="vide" th:if="${tb.pfes.isEmpty()}">Aucun PFE encadré</p>
 
-	<h2>Mes soutenances (jury)</h2>
-	<table border="1">
-		<tr>
-			<th>#</th>
-			<th>PFE</th>
-			<th>Date</th>
-			<th>Heure</th>
-			<th>Salle</th>
-			<th>Mon rôle</th>
-		</tr>
-		<tr th:each="j, stat : ${tb.jurys}">
-			<td th:text="${stat.count}"></td>
-			<td th:text="${j.titrePfe}"></td>
-			<td th:text="${j.dateSoutenance}"></td>
-			<td th:text="${j.heure}"></td>
-			<td th:text="${j.salle}"></td>
-			<td th:text="${j.role}"></td>
-		</tr>
-	</table>
-	<p th:if="${tb.jurys.isEmpty()}">Aucune soutenance</p>
-	<a th:href="@{/}">Retour à l'accueil</a>
+		<h2>Mes soutenances (jury)</h2>
+		<div class="table-conteneur" th:if="${!tb.jurys.isEmpty()}">
+			<table class="tableau">
+				<tr>
+					<th>#</th>
+					<th>PFE</th>
+					<th>Date</th>
+					<th>Heure</th>
+					<th>Salle</th>
+					<th>Mon rôle</th>
+				</tr>
+				<tr th:each="j, stat : ${tb.jurys}">
+					<td th:text="${stat.count}"></td>
+					<td th:text="${j.titrePfe}"></td>
+					<td th:text="${j.dateSoutenance}"></td>
+					<td th:text="${j.heure}"></td>
+					<td th:text="${j.salle}"></td>
+					<td th:text="${j.role}"></td>
+				</tr>
+			</table>
+		</div>
+		<p class="vide" th:if="${tb.jurys.isEmpty()}">Aucune soutenance</p>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

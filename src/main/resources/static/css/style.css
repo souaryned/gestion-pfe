@@ -403,3 +403,114 @@ h1 {
 	background: #d4efdf;
 	color: #1b6e3c;
 }
+/* ===== Améliorations du style (étape 9) ===== */
+
+/* Ombre commune pour les cartes et les tableaux */
+:root {
+	--ombre: 0 2px 8px rgba(31, 78, 121, 0.10);
+}
+
+/* Pied de page toujours en bas de la fenêtre */
+body {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+.conteneur {
+	width: 100%;
+	flex: 1;
+}
+
+/* Titres et liens */
+h2 {
+	font-size: 1.25rem;
+	color: var(--principal);
+	margin: 1.75rem 0 0.75rem;
+}
+
+a {
+	color: var(--principal);
+}
+
+.carte,
+.table-conteneur {
+	box-shadow: var(--ombre);
+}
+
+/* Boutons : transition douce et petit effet au survol */
+.bouton {
+	transition: background 0.2s, transform 0.1s;
+}
+
+.bouton:hover {
+	transform: translateY(-1px);
+}
+
+/* Navigation au clavier */
+a:focus-visible,
+button:focus-visible {
+	outline: 3px solid var(--principal-clair);
+	outline-offset: 2px;
+}
+
+/* Tableaux : lignes alternées */
+.tableau tr:nth-child(even) td {
+	background: #f8fafc;
+}
+
+.tableau tr:hover td {
+	background: var(--principal-clair);
+}
+
+/* Cartes de chiffres (tableau de bord administrateur) */
+.stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.stat {
+	background: #fff;
+	border: 1px solid var(--bordure);
+	border-top: 4px solid var(--principal);
+	border-radius: 10px;
+	padding: 1rem;
+	text-align: center;
+	box-shadow: var(--ombre);
+}
+
+.stat-nombre {
+	display: block;
+	font-size: 2rem;
+	font-weight: 700;
+	color: var(--principal-fonce);
+}
+
+.stat-titre {
+	color: var(--texte-doux);
+	font-size: 0.9rem;
+}
+
+.stat-alerte {
+	border-top-color: var(--erreur);
+}
+
+.stat-succes {
+	border-top-color: var(--succes);
+}
+
+/* Impression : on cache le menu et les boutons */
+@media print {
+	.entete,
+	.pied,
+	.actions,
+	.bouton {
+		display: none;
+	}
+
+	body {
+		background: #fff;
+	}
+}

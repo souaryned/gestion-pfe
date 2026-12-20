@@ -1,31 +1,37 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8" />
-<title>Saisie du résultat</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Saisie du résultat')}"></head>
 <body>
-	<h1>Saisie du résultat</h1>
-	<p>PFE : <span th:text="${soutenance.titrePfe}"></span></p>
-	<p th:if="${erreur}" th:text="${erreur}"></p>
-	<form th:action="@{/resultats/enregistrer}" th:object="${res}" method="post">
-		<input type="hidden" th:field="*{idSoutenance}" />
-		<p>
-			<label>Note (sur 20) :</label>
-			<input type="text" th:field="*{note}" />
-			<span th:if="${#fields.hasErrors('note')}" th:errors="*{note}">Note invalide</span>
-		</p>
-		<p>
-			<label>Mention :</label>
-			<input type="text" th:field="*{mention}" />
-			<span th:if="${#fields.hasErrors('mention')}" th:errors="*{mention}">Mention invalide</span>
-		</p>
-		<p>
-			<label>Remarques du jury :</label>
-			<textarea th:field="*{remarques}" rows="4" cols="40"></textarea>
-		</p>
-		<button type="submit">Enregistrer le résultat</button>
-		<a th:href="@{/resultats/saisir}">Annuler</a>
-	</form>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<div class="carte carte-moyenne">
+			<h1>Saisie du résultat</h1>
+			<p class="sous-titre">PFE : <span th:text="${soutenance.titrePfe}"></span></p>
+			<p class="alerte alerte-erreur" th:if="${erreur}" th:text="${erreur}"></p>
+			<form th:action="@{/resultats/enregistrer}" th:object="${res}" method="post">
+				<input type="hidden" th:field="*{idSoutenance}" />
+				<div class="champ">
+					<label>Note (sur 20)</label>
+					<input type="text" th:field="*{note}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('note')}" th:errors="*{note}">Note invalide</span>
+				</div>
+				<div class="champ">
+					<label>Mention</label>
+					<input type="text" th:field="*{mention}" />
+					<span class="erreur-champ" th:if="${#fields.hasErrors('mention')}" th:errors="*{mention}">Mention invalide</span>
+				</div>
+				<div class="champ">
+					<label>Remarques du jury</label>
+					<textarea th:field="*{remarques}" rows="4"></textarea>
+				</div>
+				<div class="actions">
+					<button class="bouton" type="submit">Enregistrer le résultat</button>
+					<a class="bouton bouton-gris" th:href="@{/resultats/saisir}">Annuler</a>
+				</div>
+			</form>
+		</div>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

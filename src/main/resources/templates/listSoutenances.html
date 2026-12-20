@@ -1,36 +1,42 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8" />
-<title>Soutenances</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: tete('Soutenances')}"></head>
 <body>
-	<h1>Soutenances planifiées</h1>
-	<a th:href="@{/soutenances/planifier}">Planifier une soutenance</a>
-	<table border="1">
-		<tr>
-			<th>#</th>
-			<th>PFE</th>
-			<th>Date</th>
-			<th>Heure</th>
-			<th>Salle</th>
-			<th>Encadrant</th>
-			<th>Rapporteur</th>
-			<th>Président</th>
-			<th>Membre</th>
-		</tr>
-		<tr th:each="s, stat : ${liste}">
-			<td th:text="${stat.count}"></td>
-			<td th:text="${s.titrePfe}"></td>
-			<td th:text="${s.dateSoutenance}"></td>
-			<td th:text="${s.heure}"></td>
-			<td th:text="${s.salle}"></td>
-			<td th:text="${s.encadrant}"></td>
-			<td th:text="${s.rapporteur}"></td>
-			<td th:text="${s.president}"></td>
-			<td th:text="${s.membre}"></td>
-		</tr>
-	</table>
-	<p th:if="${liste.isEmpty()}">Aucune soutenance planifiée</p>
+	<header th:replace="~{fragments/layout :: entete}"></header>
+	<main class="conteneur">
+		<div class="barre-titre">
+			<h1>Soutenances planifiées</h1>
+			<a class="bouton" th:href="@{/soutenances/planifier}">Planifier une soutenance</a>
+		</div>
+		<div class="table-conteneur" th:if="${!liste.isEmpty()}">
+			<table class="tableau">
+				<tr>
+					<th>#</th>
+					<th>PFE</th>
+					<th>Date</th>
+					<th>Heure</th>
+					<th>Salle</th>
+					<th>Encadrant</th>
+					<th>Rapporteur</th>
+					<th>Président</th>
+					<th>Membre</th>
+				</tr>
+				<tr th:each="s, stat : ${liste}">
+					<td th:text="${stat.count}"></td>
+					<td th:text="${s.titrePfe}"></td>
+					<td th:text="${s.dateSoutenance}"></td>
+					<td th:text="${s.heure}"></td>
+					<td th:text="${s.salle}"></td>
+					<td th:text="${s.encadrant}"></td>
+					<td th:text="${s.rapporteur}"></td>
+					<td th:text="${s.president}"></td>
+					<td th:text="${s.membre}"></td>
+				</tr>
+			</table>
+		</div>
+		<p class="vide" th:if="${liste.isEmpty()}">Aucune soutenance planifiée</p>
+	</main>
+	<footer th:replace="~{fragments/layout :: pied}"></footer>
 </body>
 </html>

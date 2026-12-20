@@ -30,11 +30,11 @@
 					<td th:text="${e.email}"></td>
 					<td th:text="${e.maxPfe}"></td>
 					<td>
-						<a th:href="@{/enseignants/modifier(id=${e.idUtilisateur})}">Modifier</a>
+						<a class="bouton bouton-petit bouton-gris" th:href="@{/enseignants/modifier(id=${e.idUtilisateur})}">Modifier</a>
 						<form th:action="@{/enseignants/supprimer}" method="post" style="display: inline"
 							onsubmit="return confirm('Supprimer cet enseignant ?');">
 							<input type="hidden" name="id" th:value="${e.idUtilisateur}" />
-							<button type="submit">Supprimer</button>
+							<button class="bouton bouton-petit bouton-danger" type="submit">Supprimer</button>
 						</form>
 					</td>
 				</tr>

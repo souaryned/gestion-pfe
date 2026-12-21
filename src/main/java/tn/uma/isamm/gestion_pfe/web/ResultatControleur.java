@@ -1,5 +1,6 @@
 package tn.uma.isamm.gestion_pfe.web;
 
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -30,11 +31,16 @@ public class ResultatControleur {
 	}
 
 	@GetMapping("/resultats/noter")
-	public String noter(@RequestParam("id") long id, Model model) {
+	public String noter(@RequestParam("id") long id, Model model, RedirectAttributes ra) {
+		try {
+			model.addAttribute("soutenance", gs.getSoutenance(id));
+		} catch (IllegalArgumentException e) {
+			ra.addFlashAttribute("erreur", e.getMessage());
+			return "redirect:/resultats/saisir";
+		}
 		ResultatForm form = new ResultatForm();
 		form.setIdSoutenance(id);
 		model.addAttribute("res", form);
-		model.addAttribute("soutenance", gs.getSoutenance(id));
 		return "formResultat";
 	}
 

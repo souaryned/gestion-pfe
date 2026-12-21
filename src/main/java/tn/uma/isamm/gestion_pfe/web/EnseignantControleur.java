@@ -50,8 +50,13 @@ public class EnseignantControleur {
 	}
 
 	@GetMapping("/enseignants/modifier")
-	public String modifier(@RequestParam("id") long id, Model model) {
-		model.addAttribute("ens", ge.getEnseignantModif(id));
+	public String modifier(@RequestParam("id") long id, Model model, RedirectAttributes ra) {
+		try {
+			model.addAttribute("ens", ge.getEnseignantModif(id));
+		} catch (IllegalArgumentException e) {
+			ra.addFlashAttribute("erreur", e.getMessage());
+			return "redirect:/enseignants";
+		}
 		return "formModifEnseignant";
 	}
 

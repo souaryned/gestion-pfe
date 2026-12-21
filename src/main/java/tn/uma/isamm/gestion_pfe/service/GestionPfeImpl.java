@@ -177,7 +177,9 @@ public class GestionPfeImpl implements GestionPfe {
 		if ("desc".equals(form.getOrdre())) {
 			sort = sort.descending();
 		}
-		Pageable pageable = PageRequest.of(form.getPage(), form.getTaille(), sort);
+		int page = Math.max(form.getPage(), 0);
+		int taille = Math.min(Math.max(form.getTaille(), 1), 50);
+		Pageable pageable = PageRequest.of(page, taille, sort);
 		Page<Pfe> resultat = pfeDAO.rechercher(form.getStatut(), form.getFiliere(), form.getEntreprise(),
 				form.getEncadrant(), form.getAnnee(), pageable);
 		List<PfeListItem> liste = new ArrayList<>();

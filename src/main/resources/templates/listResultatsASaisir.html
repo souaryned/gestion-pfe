@@ -6,6 +6,7 @@
 	<header th:replace="~{fragments/layout :: entete}"></header>
 	<main class="conteneur">
 		<h1>Soutenances en attente de résultat</h1>
+		<p class="alerte alerte-erreur" th:if="${erreur}" th:text="${erreur}"></p>
 		<div class="table-conteneur" th:if="${!liste.isEmpty()}">
 			<table class="tableau">
 				<tr>

@@ -18,7 +18,13 @@
 				</div>
 				<div class="champ">
 					<label>Mention</label>
-					<input type="text" th:field="*{mention}" />
+					<select th:field="*{mention}">
+						<option value="">-- Choisir --</option>
+						<option value="Passable">Passable</option>
+						<option value="Assez bien">Assez bien</option>
+						<option value="Bien">Bien</option>
+						<option value="Très bien">Très bien</option>
+					</select>
 					<span class="erreur-champ" th:if="${#fields.hasErrors('mention')}" th:errors="*{mention}">Mention invalide</span>
 				</div>
 				<div class="champ">

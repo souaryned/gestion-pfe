@@ -6,7 +6,9 @@ Application web Spring Boot, Spring Data JPA, Thymeleaf et Spring Security.
 
     .\mvnw spring-boot:run
 
-Puis ouvrir http://localhost:8080 (base H2 en mémoire : vide à chaque démarrage).
+Puis ouvrir http://localhost:8080 Prérequis : MySQL, par exemple avec Docker :
+    docker run -d --name mysql-pfe -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=gestion_pfe -p 3306:3306 -v mysql-pfe-data:/var/lib/mysql mysql:8.4
+Les données sont conservées dans MySQL.
 Java 17 ou plus est nécessaire.
 
 ## Compte administrateur
